@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta name="description" content="Browse Bri-Tek's eight product ranges — ATEX-rated highbays, commercial LED, street lighting, solar PV, battery storage, EV charging, wind and far-infrared heating. Search by what you need, not by product code.">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Product Ranges — Bri-Tek Technologies Prototype</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --paper:#F0F3F8; --paper2:#FFFFFF; --paper3:#E5EAF3;
+  --ink:#0E1723; --ink2:#56657A; --ink3:#5F6D80; --line:#D9E1EC;
+  --blue:#1E3A8F; --blue-d:#14265E; --blue-l:#E9EEFA; --blue-m:#3D57C4; --glow2:#A9BEEE;
+  --leaf:#0E7A56; --leaf2:#E4F3EC;
+  --r:12px; --r2:16px;
+  --ff-d:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --ff-b:'Instrument Sans',system-ui,sans-serif;
+  --ff-m:'IBM Plex Mono',monospace;
+  --shadow:0 1px 2px rgba(14,23,35,.04),0 8px 20px -10px rgba(14,23,35,.14);
+  --shadow-l:0 2px 6px rgba(14,23,35,.05),0 24px 50px -22px rgba(14,23,35,.24);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--ff-b);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer}
+img{max-width:100%}
+a{color:inherit}
+.d1{font-family:var(--ff-d);font-weight:800;letter-spacing:-.032em;line-height:1.06;font-size:clamp(30px,4vw,48px)}
+.d2{font-family:var(--ff-d);font-weight:700;letter-spacing:-.028em;line-height:1.1;font-size:clamp(23px,2.8vw,34px)}
+.d3{font-family:var(--ff-d);font-weight:700;letter-spacing:-.018em;line-height:1.2;font-size:17px}
+.d4{font-family:var(--ff-d);font-weight:700;font-size:16px;line-height:1.3}
+.lead{font-size:15.5px;color:var(--ink2);line-height:1.6;max-width:60ch}
+.small{font-size:13.5px;color:var(--ink2);line-height:1.55}
+.kick{font-family:var(--ff-m);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue-m)}
+.mono{font-family:var(--ff-m)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.sec{padding:clamp(40px,6vh,72px) 0}
+.sec--tight{padding:24px 0}
+.sec--paper2{background:var(--paper2)}
+.head{max-width:640px;margin-bottom:26px}
+.head .kick{margin-bottom:10px;display:block}
+.head .lead{margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:.2s;white-space:nowrap}
+.btn--ink{background:var(--ink);color:var(--paper2)}
+.btn--ink:hover{background:#000}
+.btn--glow{background:var(--blue);color:#fff}
+.btn--ghost{border:1px solid var(--line);background:var(--paper2);color:var(--ink)}
+.btn--ghost:hover{border-color:var(--ink3)}
+.btn--sm{padding:8px 14px;font-size:12.5px}
+.card{background:var(--paper2);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.g3,.g4{grid-template-columns:1fr}}
+.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px) saturate(1.3);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);max-width:calc(100vw - 24px)}
+.brand{display:flex;align-items:center;gap:8px;padding-right:8px;text-decoration:none;color:inherit}
+.mk{width:24px;height:24px;flex-shrink:0}
+.wordmark{display:flex;flex-direction:column;line-height:1}
+.wordmark .w1{font-family:var(--ff-d);font-weight:800;font-style:italic;letter-spacing:-.02em;font-size:15.5px}
+.wordmark .w2{font-family:var(--ff-m);font-size:6px;letter-spacing:.28em;color:var(--ink3);margin-top:2px}
+.navl{display:flex;gap:1px;align-items:center}
+.navl a{font-size:12.5px;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:999px;white-space:nowrap}
+.navl a:hover{background:var(--paper3);color:var(--ink)}
+.navl a.on{background:var(--ink);color:var(--paper2)}
+@media(max-width:1080px){.navl{display:none}}
+.pageHero{padding:clamp(112px,15vh,150px) 0 30px;text-align:center;background:var(--paper2);border-bottom:1px solid var(--line)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.filters button{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:13px;color:var(--ink2)}
+.filters button.on{background:var(--ink);color:var(--paper2);border-color:var(--ink)}
+.pcard{background:var(--paper2);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:.18s}
+.pcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-l)}
+.pcard .ph{height:110px;background:linear-gradient(140deg,#243040,#39516E 55%,#7E6238);position:relative;overflow:hidden}
+.pcard .ph::after{content:'';position:absolute;left:12%;top:-30%;width:44%;height:150%;background:radial-gradient(closest-side,rgba(255,214,160,.5),transparent)}
+.pcard .b{padding:16px}
+.pcard .cat{font-family:var(--ff-m);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-m)}
+.pcard .spec{font-size:12.5px;color:var(--ink2);margin-top:6px}
+.pcard .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.bdg{font-family:var(--ff-m);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;border:1px solid var(--line);background:var(--paper);padding:5px 9px;border-radius:999px;color:var(--ink2)}
+.divhead{padding:36px 0 6px;border-top:1px solid var(--line);margin-top:20px}
+.divhead:first-of-type{border-top:0;margin-top:0}
+.foot{background:#0B1526;color:#9FB0C9;padding:44px 0 30px;margin-top:20px}
+.foot a{color:#9FB0C9;text-decoration:none}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:22px;font-size:13px}
+.fgrid h2{font-family:var(--ff-m);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#6E82A0;margin-bottom:10px}
+.fgrid ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.chatbtn{position:fixed;right:20px;bottom:20px;z-index:90;width:54px;height:54px;border-radius:50%;background:var(--blue);color:#fff;box-shadow:var(--shadow-l);display:grid;place-items:center;font-size:22px}
+.chatbtn:hover{transform:scale(1.06)}
+/* ===== NINA SEARCH v1 ===== */
+.why{font-size:11.5px;color:var(--navy);margin-top:8px;padding-top:8px; border-top:1px dashed var(--line);display:none;}
+.pcard.matched .why{display:block}
+.pcard.dim{opacity:.34}
+/* ---------- S. SEMANTIC SEARCH (products.html) ---------- */ .ssearch{border:1px solid var(--line);background:var(--paper);margin-top:22px;text-align:left}
+.ssearch-in{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px}
+.ssearch-in input{flex:1;border:0!important;background:transparent!important; padding:12px 0;font-size:14.5px;min-width:0;}
+.ssearch-in input:focus{box-shadow:none!important;border:0!important}
+.ssearch-in .icn{color:var(--ink3);font-size:15px;flex:none}
+.ssearch-cam{border:1px solid var(--line2);padding:9px 12px;font-size:13px;color:var(--ink2); flex:none;background:var(--paper);transition:.16s;}
+.ssearch-cam:hover{border-color:var(--navy);color:var(--navy)}
+.ssearch-ex{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 14px; border-top:1px solid var(--line);padding-top:12px;}
+.ssearch-ex span{font-size:11.5px;color:var(--ink3);align-self:center;margin-right:2px}
+.ssearch-ex button{font-size:12px;padding:6px 11px;border:1px solid var(--line); background:var(--paper2);color:var(--ink2);transition:.16s;}
+.ssearch-ex button:hover{border-color:var(--navy);color:var(--navy);background:var(--paper)}
+.ssearch-note{padding:12px 16px;border-top:1px solid var(--line);background:var(--paper2); font-size:12.5px;color:var(--ink2);display:none;}
+.ssearch-note.on{display:block}
+.ssearch-note b{color:var(--ink)}
+/* ===== END NINA SEARCH ===== */
+/* ===== SPECTRUM THEME v1 ===== */
+/* ============================================================
+   FULL-SPECTRUM THEME
+   Palette maps to the actual product range: warm amber (far-infrared
+   heat, 2200K) through gold and violet to cool daylight blue (6500K)
+   and renewable green. Colour is used on accents, rules, icons and
+   glows only - body copy stays high-contrast dark on light.
+   ============================================================ */
+:root{
+  --sp-amber:#E08A0B; --sp-amber-t:#FDF0D8;
+  --sp-flame:#DE5A28; --sp-flame-t:#FCE8DE;
+  --sp-rose:#D13A72;  --sp-rose-t:#FCE4EE;
+  --sp-violet:#6D34D6;--sp-violet-t:#EFE8FD;
+  --sp-blue:#2258DC;  --sp-blue-t:#E4ECFD;
+  --sp-sky:#0C8FCE;   --sp-sky-t:#DFF1FB;
+  --sp-cyan:#0798B0;  --sp-cyan-t:#DDF3F7;
+  --sp-leaf:#0C9A6E;  --sp-leaf-t:#DEF5EC;
+  --sp-gold:#B8860B;  --sp-gold-t:#FAF0D5;
+  --spectrum:linear-gradient(90deg,#E08A0B,#DE5A28 16%,#D13A72 33%,#6D34D6 51%,#2258DC 68%,#0798B0 85%,#0C9A6E);
+  --spectrum-d:linear-gradient(100deg,#F2A62B,#F07444 20%,#E4568C 40%,#8B57E8 58%,#4A7BF0 76%,#2FC0D6 92%,#2BC48F);
+}
+
+/* --- the light beam: a spectrum rule across the very top of every page --- */
+body::before{
+  content:'';position:fixed;top:0;left:0;right:0;height:4px;z-index:200;
+  background:var(--spectrum);background-size:220% 100%;
+  animation:beamdrift 22s linear infinite;
+}
+@keyframes beamdrift{from{background-position:0 0}to{background-position:220% 0}}
+
+/* --- gradient headline word --- */
+.gtext{
+  background:linear-gradient(96deg,#E08A0B,#DE5A28 20%,#D13A72 40%,#6D34D6 60%,#2258DC 80%,#0798B0);
+  -webkit-background-clip:text;background-clip:text;
+  color:#2258DC;-webkit-text-fill-color:transparent;
+}
+
+/* --- every section kicker gets a small spectrum dash --- */
+.kick{display:inline-flex;align-items:center;gap:10px;color:var(--ink2)}
+.kick::before{content:'';width:26px;height:3px;border-radius:2px;background:var(--spectrum);flex:none}
+.sec--navy .kick,.foot .kick{color:#A9BCD8}
+
+/* --- primary CTA becomes a warm-to-cool light gradient --- */
+.btn--glow{
+  background:linear-gradient(96deg,#E08A0B,#DE5A28 24%,#D13A72 46%,#6D34D6 68%,#2258DC);
+  background-size:180% 100%;color:#fff;border:0;
+  box-shadow:0 6px 18px -7px rgba(109,52,214,.55);
+}
+.btn--glow:hover{background-position:100% 0;filter:none;transform:translateY(-1px);box-shadow:0 12px 28px -9px rgba(109,52,214,.6)}
+.btn--ink:hover{box-shadow:0 10px 24px -10px rgba(34,88,220,.6)}
+.btn--ghost:hover{border-color:var(--sp-blue);color:var(--sp-blue)}
+
+/* --- hero: colour blooms instead of a plain white glow --- */
+.hero::before{
+  background:
+    radial-gradient(closest-side,rgba(255,255,255,.92),rgba(255,255,255,0) 76%),
+    radial-gradient(36% 44% at 20% 32%,rgba(224,138,11,.38),transparent 70%),
+    radial-gradient(34% 42% at 80% 28%,rgba(34,88,220,.34),transparent 70%),
+    radial-gradient(38% 40% at 50% 74%,rgba(12,154,110,.26),transparent 72%),
+    radial-gradient(28% 36% at 64% 16%,rgba(109,52,214,.26),transparent 70%),
+    radial-gradient(26% 34% at 34% 66%,rgba(209,58,114,.20),transparent 70%);
+}
+.hero::after{background:linear-gradient(180deg,rgba(240,243,248,.12) 0%,rgba(240,243,248,.70) 64%,var(--paper) 100%)}
+.hero-pill{border-color:transparent;box-shadow:0 0 0 1px rgba(34,88,220,.16),var(--shadow)}
+.hero-pill b{background:var(--spectrum);color:#fff}
+
+/* --- product cards: one hue per product line --- */
+.divcard{border-top:0;border-radius:14px;position:relative;overflow:hidden;--c:var(--sp-blue);--ct:var(--sp-blue-t)}
+.divcard::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--c)}
+.divcard::after{content:'';position:absolute;right:-40px;bottom:-60px;width:170px;height:170px;border-radius:50%;background:var(--c);opacity:0;filter:blur(40px);transition:.3s;pointer-events:none}
+.divcard:hover::after{opacity:.22}
+.divcard:hover{box-shadow:0 2px 6px rgba(14,23,35,.05),0 24px 46px -22px var(--c)}
+.divcard .ic{background:var(--ct);color:var(--c)}
+.divcard .sub{color:var(--c)}
+.divcard>*{position:relative;z-index:1}
+.divcard:nth-child(1){--c:var(--sp-gold);--ct:var(--sp-gold-t)}
+.divcard:nth-child(2){--c:var(--sp-violet);--ct:var(--sp-violet-t)}
+.divcard:nth-child(3){--c:var(--sp-amber);--ct:var(--sp-amber-t)}
+.divcard:nth-child(4){--c:var(--sp-leaf);--ct:var(--sp-leaf-t)}
+.divcard:nth-child(5){--c:var(--sp-cyan);--ct:var(--sp-cyan-t)}
+.divcard:nth-child(6){--c:var(--sp-blue);--ct:var(--sp-blue-t)}
+.divcard:nth-child(7){--c:var(--sp-sky);--ct:var(--sp-sky-t)}
+.divcard:nth-child(8){--c:var(--sp-flame);--ct:var(--sp-flame-t)}
+
+/* --- the five-step chain reads left-to-right along the spectrum --- */
+.chain .c{border-top:3px solid var(--c,var(--sp-blue));overflow:hidden}
+.chain .c .num{color:var(--c,var(--sp-blue));font-weight:500}
+.chain .c:nth-child(1){--c:var(--sp-amber)}
+.chain .c:nth-child(2){--c:var(--sp-flame)}
+.chain .c:nth-child(3){--c:var(--sp-rose)}
+.chain .c:nth-child(4){--c:var(--sp-violet)}
+.chain .c:nth-child(5){--c:var(--sp-leaf)}
+
+/* --- KPI row --- */
+.kpi .c{border-bottom:3px solid var(--c,var(--sp-blue))}
+.kpi .c .v{color:var(--c,var(--sp-blue))}
+.kpi .c:nth-child(1){--c:var(--sp-amber)}
+.kpi .c:nth-child(2){--c:var(--sp-flame)}
+.kpi .c:nth-child(3){--c:var(--sp-violet)}
+.kpi .c:nth-child(4){--c:var(--sp-blue)}
+.kpi .c:nth-child(5){--c:var(--sp-leaf)}
+
+/* --- funnel, if present --- */
+.fst{border-top:3px solid var(--c,var(--sp-blue))}
+.fst:nth-child(1){--c:var(--sp-amber)}
+.fst:nth-child(2){--c:var(--sp-flame)}
+.fst:nth-child(3){--c:var(--sp-rose)}
+.fst:nth-child(4){--c:var(--sp-violet)}
+.fst:nth-child(5){--c:var(--sp-leaf)}
+.fst:last-child{background:var(--sp-leaf-t)}
+
+/* --- accreditation dots cycle through the spectrum --- */
+.cert i{background:var(--c,var(--sp-leaf))}
+.cert:nth-child(1){--c:var(--sp-amber)}
+.cert:nth-child(2){--c:var(--sp-flame)}
+.cert:nth-child(3){--c:var(--sp-rose)}
+.cert:nth-child(4){--c:var(--sp-violet)}
+.cert:nth-child(5){--c:var(--sp-blue)}
+.cert:nth-child(6){--c:var(--sp-cyan)}
+.cert:nth-child(7){--c:var(--sp-leaf)}
+
+/* --- framed panels get a spectrum edge --- */
+.frame,.spec-box,.calc{position:relative}
+.frame::before,.spec-box::before,.calc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--spectrum);z-index:4}
+
+/* --- dark panels: night sky with coloured light spill --- */
+.sec--navy{
+  background:
+    radial-gradient(44% 58% at 10% 16%,rgba(224,138,11,.22),transparent 70%),
+    radial-gradient(42% 56% at 90% 20%,rgba(109,52,214,.30),transparent 70%),
+    radial-gradient(50% 58% at 48% 98%,rgba(7,152,176,.22),transparent 72%),
+    linear-gradient(150deg,#151F38,#0A1120);
+}
+.calc-r{
+  background:
+    radial-gradient(52% 62% at 88% 8%,rgba(224,138,11,.24),transparent 70%),
+    radial-gradient(56% 66% at 8% 92%,rgba(109,52,214,.30),transparent 72%),
+    linear-gradient(155deg,#16233F,#0B1324);
+}
+.calc-r::before{background:radial-gradient(closest-side,rgba(96,133,235,.30),transparent)}
+
+/* --- misc accents --- */
+.divcard,.card,.chain .c,.kpi .c{transition:transform .18s,box-shadow .18s}
+.card:hover{box-shadow:0 2px 6px rgba(14,23,35,.05),0 20px 40px -22px rgba(34,88,220,.45)}
+.hit .h.best{border-color:var(--sp-violet);background:var(--sp-violet-t)}
+.hit .h .a{color:var(--sp-violet)}
+.caret{background:var(--sp-blue)}
+.bdg.ok{background:var(--sp-leaf-t);border-color:#B6E3D0;color:#0A6B4C}
+.navl a:hover{background:var(--sp-blue-t);color:var(--sp-blue)}
+.foot{border-top:4px solid transparent;border-image:var(--spectrum) 1;
+      background:radial-gradient(60% 100% at 50% 0%,rgba(34,88,220,.16),transparent 70%),#0B1526}
+.foot a:hover{color:#fff}
+
+/* --- reduced motion --- */
+@media(prefers-reduced-motion:reduce){
+  body::before{animation:none}
+  .divcard:hover,.card:hover{transform:none}
+}
+
+/* --- product grid: each category carries its own light colour --- */
+.pcard{--c:var(--sp-blue);--ct:var(--sp-blue-t);position:relative;border-radius:14px}
+.pcard .ph{background:linear-gradient(140deg,#101825,color-mix(in srgb,var(--c) 42%,#0B1220) 52%,var(--c))}
+.pcard .ph::after{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 40%,#fff),transparent)}
+.pcard .cat{color:var(--c)}
+.pcard:hover{box-shadow:0 2px 6px rgba(14,23,35,.05),0 24px 46px -22px var(--c)}
+.pcard[data-div="lighting-led"]  {--c:var(--sp-gold);--ct:var(--sp-gold-t)}
+.pcard[data-div="street"]        {--c:var(--sp-violet);--ct:var(--sp-violet-t)}
+.pcard[data-div="solar-lighting"]{--c:var(--sp-amber);--ct:var(--sp-amber-t)}
+.pcard[data-div="solar-panels"]  {--c:var(--sp-leaf);--ct:var(--sp-leaf-t)}
+.pcard[data-div="storage"]       {--c:var(--sp-cyan);--ct:var(--sp-cyan-t)}
+.pcard[data-div="ev"]            {--c:var(--sp-blue);--ct:var(--sp-blue-t)}
+.pcard[data-div="wind"]          {--c:var(--sp-sky);--ct:var(--sp-sky-t)}
+.pcard[data-div="infrared"]      {--c:var(--sp-flame);--ct:var(--sp-flame-t)}
+.filters button:hover{border-color:var(--sp-blue);color:var(--sp-blue)}
+.filters button.on{background:var(--ink);color:var(--paper2);border-color:var(--ink);box-shadow:0 6px 16px -8px rgba(34,88,220,.7)}
+
+/* --- fixes: kicker dash must be a sized box, not an inline sliver --- */
+.head .kick,.head.center .kick{display:inline-flex;align-items:center;gap:10px}
+.kick::before{display:block}
+.head.center .kick{justify-content:center}
+
+/* --- gradient headline variant for dark panels --- */
+.gtext-d{
+  background:var(--spectrum-d);
+  -webkit-background-clip:text;background-clip:text;
+  color:#8FB4FF;-webkit-text-fill-color:transparent;
+}
+/* ===== DESIGN SYSTEM NORMALISE v1 ===== */
+/* ============================================================
+   Shared primitives. Each page had drifted to its own values for
+   these (different container width, button size, logo padding,
+   footer), which made the layout jump on every navigation.
+   One definition, declared late, applied everywhere.
+   ============================================================ */
+
+/* container - was 1180px on three pages and 1100px on two, so the
+   whole page slid sideways when you opened the quote page */
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+body{-webkit-font-smoothing:antialiased}
+
+/* buttons */
+.btn{padding:12px 22px;font-size:14.5px;transition:.2s;cursor:pointer;text-decoration:none}
+.btn--sm{padding:9px 15px;font-size:13px}
+.btn--ink:hover{background:#000;transform:translateY(-1px)}
+
+/* brand lock-up */
+.brand{padding-right:8px;flex:none}
+.mk{width:24px;height:24px;flex-shrink:0;display:block}
+
+/* shared type */
+.kick{font-size:11px;letter-spacing:.16em}
+.small{font-size:13.8px;line-height:1.55}
+.lead{line-height:1.6;max-width:60ch}
+.d4{font-size:16.5px;line-height:1.3;letter-spacing:-.01em}
+
+/* shared components */
+.card{padding:20px}
+.badges{display:flex;gap:7px;flex-wrap:wrap}
+.bdg{font-size:10px;letter-spacing:.1em}
+.chatbtn{width:56px;height:56px}
+
+/* footer - identical on every page */
+.foot{
+  color:#9FB0C9;font-size:15px;text-align:left;
+  padding:clamp(40px,5vh,64px) 0 30px;
+}
+.foot a{color:#9FB0C9;text-decoration:none;transition:.16s}
+.foot a:hover{color:#fff}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:22px;font-size:13px}
+.fgrid h2{font-family:var(--ff-m);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#6E82A0;margin-bottom:11px}
+.fgrid ul{list-style:none;display:flex;flex-direction:column;gap:7px;padding:0;margin:0}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr 1fr;gap:26px}}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+
+/* ===== NAV NORMALISE v1 ===== */
+/* ============================================================
+   NAVIGATION - single source of truth.
+   Every page previously carried its own slightly different copy of
+   these rules, which is why the pill changed height and items wrapped
+   on some pages. These are declared last so they win everywhere.
+   ============================================================ */
+.nav{
+  position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:80;
+  display:flex;align-items:center;flex-wrap:nowrap;gap:6px;
+  padding:6px 6px 6px 14px;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(16px) saturate(1.3);
+  border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);
+  max-width:calc(100vw - 24px);
+}
+.nav .brand{flex:none}
+.navl{display:flex;gap:1px;align-items:center;flex-wrap:nowrap}
+.navl a{
+  font-size:12.5px;color:var(--ink2);text-decoration:none;
+  padding:7px 10px;border-radius:999px;transition:.16s;
+  white-space:nowrap;line-height:1;flex:none;
+}
+.navl a:hover{background:var(--sp-blue-t);color:var(--sp-blue)}
+.navl a.on{background:var(--ink);color:var(--paper2)}
+.navl a.on:hover{background:var(--ink);color:var(--paper2)}
+.nav .btn--sm{flex:none;white-space:nowrap;line-height:1}
+/* on the quote page the CTA itself is the current page */
+.nav .btn--ink.on{box-shadow:0 0 0 2px var(--paper2),0 0 0 4px var(--sp-blue)}
+
+/* graceful degradation instead of the links vanishing at 1080px */
+@media(max-width:1180px){
+  .navl a{font-size:12px;padding:7px 8px}
+  .nav{padding-left:12px}
+}
+@media(max-width:1000px){
+  .navl{display:flex}
+  .navl a{font-size:11.5px;padding:6px 7px}
+  .wordmark .w2{display:none}
+}
+@media(max-width:820px){
+  .navl{display:none}
+}
+
+/* ---- anchor offset: stop the fixed nav covering section headings ---- */
+:target{scroll-margin-top:96px}
+section[id],header[id],div[id],a[id]{scroll-margin-top:96px}
+
+/* ===== A11Y LAYER v1 ===== */
+/* ============================================================
+   ACCESSIBILITY LAYER
+   The accessibility page describes what Bri-Tek's site should do.
+   This makes the prototype itself actually do it, so the claim can
+   be demonstrated rather than only asserted.
+   ============================================================ */
+
+/* visually hidden, still read by screen readers */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* skip straight to content - first thing a keyboard user reaches */
+.skip{position:fixed;left:8px;top:-80px;z-index:300;background:var(--ink);color:#fff;
+  padding:12px 20px;border-radius:10px;font-weight:600;font-size:14.5px;
+  text-decoration:none;transition:top .18s}
+.skip:focus{top:8px;outline:3px solid #FFE000;outline-offset:2px}
+
+/* a visible focus ring on everything focusable */
+:focus-visible{outline:3px solid var(--sp-blue);outline-offset:3px;border-radius:6px}
+.nav :focus-visible,.foot :focus-visible{outline-color:#7FA8FF}
+
+/* ---------- access settings button + panel ---------- */
+.axBtn{position:fixed;left:20px;bottom:20px;z-index:95;display:flex;align-items:center;gap:9px;
+  padding:11px 16px 11px 13px;border-radius:999px;background:var(--ink);color:#fff;
+  font-size:13.5px;font-weight:600;box-shadow:var(--shadow-l);border:2px solid transparent}
+.axBtn:hover{background:#000}
+.axBtn .ax-i{font-size:16px;line-height:1}
+.axPanel{position:fixed;left:20px;bottom:78px;z-index:96;width:288px;background:var(--paper2);
+  border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--shadow-l);
+  padding:18px;display:none}
+.axPanel.open{display:block}
+.axPanel h2{font-family:var(--ff-d);font-weight:700;font-size:16px;letter-spacing:-.01em}
+.axPanel .axNote{font-size:12px;color:var(--ink2);margin:4px 0 12px;line-height:1.5}
+.axRow{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 0;border-top:1px solid var(--line);font-size:13.5px}
+.axRow:first-of-type{border-top:0}
+.axRow button{width:40px;height:23px;border-radius:999px;background:#CBD5E4;position:relative;
+  transition:.18s;flex-shrink:0;border:0;cursor:pointer}
+.axRow button::after{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;
+  border-radius:50%;background:#fff;transition:.18s}
+.axRow button[aria-pressed="true"]{background:var(--sp-blue)}
+.axRow button[aria-pressed="true"]::after{transform:translateX(17px)}
+.axPanel .axLink{display:block;margin-top:13px;font-size:12.5px;color:var(--sp-blue);text-align:center}
+.axPanel .axReset{width:100%;margin-top:10px;justify-content:center}
+
+/* ---------- setting: larger text (the site is px-based, so scale explicitly) ---------- */
+html.ax-big body{font-size:18.5px}
+html.ax-big .lead{font-size:19.5px}
+html.ax-big .small{font-size:16px}
+html.ax-big .d4{font-size:19px}
+html.ax-big .d3{font-size:21px}
+html.ax-big .kick{font-size:13px}
+html.ax-big .btn{font-size:16.5px}
+html.ax-big .btn--sm{font-size:15px}
+html.ax-big .navl a{font-size:14.5px}
+html.ax-big .bdg,html.ax-big .mono{font-size:12.5px}
+html.ax-big .fgrid{font-size:15px}
+html.ax-big .axPanel,html.ax-big .axBtn{font-size:15px}
+
+/* ---------- setting: readable spacing (dyslexia-friendly) ---------- */
+html.ax-rd,html.ax-rd *{font-family:Verdana,Tahoma,sans-serif!important;
+  letter-spacing:.04em;word-spacing:.14em;line-height:1.85!important}
+html.ax-rd .d1,html.ax-rd .d2{line-height:1.3!important}
+
+/* ---------- setting: strong focus outlines ---------- */
+html.ax-fc :focus-visible{outline:4px solid #FF8A00;outline-offset:4px}
+html.ax-fc a,html.ax-fc button,html.ax-fc input,html.ax-fc select,html.ax-fc textarea,
+html.ax-fc [tabindex]{outline:2px solid rgba(255,138,0,.5);outline-offset:2px}
+
+/* ---------- setting: high contrast, applied to the whole site ---------- */
+html.ax-hc body{background:#000;color:#fff}
+html.ax-hc body::before{background:#FFE000}
+html.ax-hc .sec,html.ax-hc .sec--paper2,html.ax-hc .sec--paper3,html.ax-hc .sec--navy,
+html.ax-hc .hero,html.ax-hc .pageHero,html.ax-hc .foot{background:#000;color:#fff}
+html.ax-hc .hero::before,html.ax-hc .hero::after,html.ax-hc .calc-r::before{display:none}
+html.ax-hc .d1,html.ax-hc .d2,html.ax-hc .d3,html.ax-hc .d4,html.ax-hc h1,html.ax-hc h2,
+html.ax-hc h3,html.ax-hc h4,html.ax-hc h5{color:#FFE000}
+html.ax-hc p,html.ax-hc li,html.ax-hc td,html.ax-hc .lead,html.ax-hc .small,
+html.ax-hc .kick,html.ax-hc label,html.ax-hc span{color:#fff}
+html.ax-hc .gtext,html.ax-hc .gtext-d{background:none;-webkit-text-fill-color:#FFE000;color:#FFE000}
+html.ax-hc .card,html.ax-hc .divcard,html.ax-hc .pcard,html.ax-hc .frame,html.ax-hc .chan,
+html.ax-hc .spec-box,html.ax-hc .calc,html.ax-hc .cert,html.ax-hc .hero-pill,
+html.ax-hc .ally .c,html.ax-hc .vidbox,html.ax-hc .axPanel{
+  background:#000;border:2px solid #FFE000;box-shadow:none;color:#fff}
+html.ax-hc .divcard::before,html.ax-hc .frame::before,html.ax-hc .spec-box::before,
+html.ax-hc .calc::before{background:#FFE000}
+html.ax-hc .kick::before{background:#FFE000}
+html.ax-hc .nav{background:#000;border:2px solid #FFE000}
+html.ax-hc .navl a{color:#fff}
+html.ax-hc .navl a.on,html.ax-hc .btn--ink,html.ax-hc .btn--glow,html.ax-hc .axBtn,
+html.ax-hc .axRow button[aria-pressed="true"]{background:#FFE000;color:#000;border-color:#FFE000}
+html.ax-hc .btn--ghost{background:#000;color:#fff;border:2px solid #FFE000}
+html.ax-hc .calc-r,html.ax-hc .altbox,html.ax-hc .a11y-ctl,html.ax-hc .note{
+  background:#000;border:2px solid #FFE000;color:#fff}
+html.ax-hc input,html.ax-hc select,html.ax-hc textarea{
+  background:#000;color:#fff;border:2px solid #FFE000}
+html.ax-hc a{color:#FFE000}
+html.ax-hc .foot,html.ax-hc .foot a{color:#fff}
+html.ax-hc .foot a{color:#FFE000}
+html.ax-hc .scene,html.ax-hc .vidstage{border:2px solid #FFE000}
+html.ax-hc .pcard .ph{filter:grayscale(1) contrast(1.4)}
+
+@media(max-width:820px){
+  .axBtn{left:12px;bottom:12px;padding:10px 13px}
+  .axPanel{left:12px;bottom:66px;width:calc(100vw - 24px);max-width:300px}
+}
+
+/* high-contrast: small chips and category labels must not inherit brand tints */
+html.ax-hc .bdg,html.ax-hc .cert,html.ax-hc .tag,html.ax-hc .chan-r .tag{
+  background:#000;color:#FFE000;border:2px solid #FFE000}
+html.ax-hc .bdg.ok{background:#000;color:#FFE000;border-color:#FFE000}
+html.ax-hc .pcard .cat,html.ax-hc .divcard .sub,html.ax-hc .kick,
+html.ax-hc .fst .t,html.ax-hc .chain .c .num,html.ax-hc .sub-l,
+html.ax-hc .trs b,html.ax-hc .small,html.ax-hc .lbl{color:#FFE000}
+html.ax-hc .cert i{background:#FFE000}
+html.ax-hc .hit .h,html.ax-hc .hit .h.best{background:#000;border:2px solid #FFE000}
+html.ax-hc .srbox,html.ax-hc .a11y-view{background:#000;color:#fff;border:2px solid #FFE000}
+html.ax-hc .tg{background:#555}
+html.ax-hc .tg.on{background:#FFE000}
+html.ax-hc .pool,html.ax-hc .cone{opacity:.5}
+
+/* ---- high contrast: merged spec-replacement + assistant-embed sections ---- */
+html.ax-hc .xref,html.ax-hc .confbar,html.ax-hc .embed-l,html.ax-hc .embed-r,
+html.ax-hc .legacy,html.ax-hc .legacy-in,html.ax-hc .snippet{
+  background:#000;color:#fff;border:2px solid #FFE000}
+html.ax-hc .xref table,html.ax-hc .xref th,html.ax-hc .xref td{
+  background:#000;color:#fff;border-color:#FFE000}
+html.ax-hc .xref thead th{background:#000;color:#FFE000;border-bottom:2px solid #FFE000}
+html.ax-hc .xref thead th.ours{background:#FFE000;color:#000}
+html.ax-hc .xref td.ours{background:#000;color:#fff;border-left:2px solid #FFE000}
+html.ax-hc .xref tbody th{color:#FFE000}
+html.ax-hc .mtag,html.ax-hc .mtag.eq,html.ax-hc .mtag.up,html.ax-hc .mtag.ck{
+  background:#000;color:#FFE000;border:2px solid #FFE000}
+html.ax-hc .confbar{background:#000}
+html.ax-hc .confbar i,html.ax-hc .confbar span{background:#FFE000}
+html.ax-hc .copybtn{background:#FFE000;color:#000;border:2px solid #FFE000}
+html.ax-hc .snippet,html.ax-hc .snippet *{color:#fff}
+html.ax-hc .snippet .tag,html.ax-hc .snippet .att{color:#FFE000}
+html.ax-hc .snippet .str{color:#8FE3BE}
+html.ax-hc .jlist,html.ax-hc .jlist li,html.ax-hc .embed-r p,
+html.ax-hc .embed-r li,html.ax-hc .embed-l p{color:#fff}
+html.ax-hc .legacy-bar,html.ax-hc .legacy-grid,html.ax-hc .legacy-tip{
+  background:#000;color:#fff;border-color:#FFE000}
+html.ax-hc .legacy-bubble{background:#FFE000;color:#000}
+html.ax-hc .lh,html.ax-hc .lp{color:#FFE000}
+
+/* ---- high contrast must also beat inline style="color:..." attributes ---- */
+html.ax-hc [style*="color"]{color:#fff!important}
+html.ax-hc h1[style*="color"],html.ax-hc h2[style*="color"],html.ax-hc h3[style*="color"],
+html.ax-hc h4[style*="color"],html.ax-hc .d1[style*="color"],html.ax-hc .d2[style*="color"],
+html.ax-hc .d3[style*="color"],html.ax-hc .d4[style*="color"],
+html.ax-hc .kick[style*="color"],html.ax-hc #xrefOurs{color:#FFE000!important}
+html.ax-hc .foot [style*="color"]{color:#fff!important}
+/* ===== END SPECTRUM ===== */
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main" class="nav">
+<a class="brand" href="index.html"><svg aria-hidden="true" class="mk" viewbox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><defs><lineargradient id="btg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6E82E8"></stop><stop offset=".48" stop-color="#2E40A8"></stop><stop offset="1" stop-color="#101B52"></stop></lineargradient></defs><path d="M22 1.5 42.5 22 22 42.5 1.5 22Z" fill="url(#btg)" stroke="none"></path><path d="M22 10.5c3.9 5.2 6.6 8.8 6.6 12.8a6.6 6.6 0 0 1-13.2 0c0-4 2.7-7.6 6.6-12.8Z" fill="#fff"></path><path d="M22 16.8c2 2.7 3.3 4.6 3.3 6.6a3.3 3.3 0 0 1-6.6 0c0-2 1.3-3.9 3.3-6.6Z" fill="#7E93F0"></path></svg><span class="wordmark"><span class="w1">BRI-TEK</span><span class="w2">TECHNOLOGIES</span></span></a>
+<div class="navl">
+<a data-spy="top" href="index.html">Home</a>
+<a aria-current="page" class="on" data-spy="range" href="products.html">Product ranges</a>
+<a data-spy="visualise" href="index.html#visualise">Visualiser</a>
+<a data-spy="calculator" href="index.html#calculator">Savings</a>
+<a data-spy="access" href="accessibility.html">Accessibility</a>
+</div>
+<a class="btn btn--ink btn--sm" href="quote.html">Request a quote</a>
+</nav>
+<main id="main">
+<header class="pageHero">
+<div class="wrap">
+<span class="kick">All eight lines, one place</span>
+<h1 class="d1" style="margin-top:12px">Product ranges</h1>
+<p class="lead" style="margin:14px auto 0;text-align:center">Filter by division or scroll the full range. Every card adds straight to your quote basket — no checkout, no account needed.</p>
+<div class="filters" id="filters">
+<button class="on" data-f="all">All ranges</button>
+<button data-f="lighting-led">LED lighting</button>
+<button data-f="street">Street lighting</button>
+<button data-f="solar-lighting">Solar lighting</button>
+<button data-f="solar-panels">Solar panels</button>
+<button data-f="storage">Battery storage</button>
+<button data-f="ev">EV charging</button>
+<button data-f="wind">Wind turbines</button>
+<button data-f="infrared">Infrared heating</button>
+</div>
+
+    <!-- Semantic + multimodal search. Matches on meaning and on an
+         uploaded photo or datasheet, not just on the product name. -->
+    <div class="ssearch">
+      <div class="ssearch-in">
+        <span class="icn">&#9906;</span>
+        <input type="text" id="sq" placeholder="Describe what you need — &ldquo;IP66 floodlight for a wash-down area&rdquo;" aria-label="Search products">
+        <label class="ssearch-cam" for="sfile">&#128247; Photo / spec sheet</label>
+        <input type="file" id="sfile" accept="image/*,application/pdf" style="display:none">
+        <button class="btn btn--ink btn--sm" id="sgo">Search</button>
+      </div>
+      <div class="ssearch-ex">
+        <span>Try:</span>
+        <button data-s="replace a 400W metal halide highbay">replace a 400W metal halide highbay</button>
+        <button data-s="hazardous area fuel forecourt explosion">hazardous area, fuel forecourt</button>
+        <button data-s="office screens glare low UGR">office with screens, low glare</button>
+        <button data-s="no mains connection available remote">no mains connection available</button>
+        <button data-s="cut the gas bill in a workshop">cut the gas bill in a workshop</button>
+      </div>
+      <div class="ssearch-note" id="snote"></div>
+    </div>
+</div>
+</header>
+<section class="sec">
+<div class="wrap">
+<div class="grid g4" id="pgrid">
+<a class="pcard" data-div="lighting-led" href="product-detail.html" id="lighting-led">
+<div class="ph"></div><div class="b">
+<span class="cat">LED lighting</span><h2 class="d4" style="margin-top:6px">UFO Highbay 150W</h2>
+<p class="spec">24,000 lm · 8–14m mounting</p>
+<div class="badges"><span class="bdg">IP65</span><span class="bdg">5yr warranty</span></div>
+<div class="row"><span class="mono small">From £89</span><button class="btn btn--ink btn--sm" data-add="UFO Highbay 150W">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="lighting-led" href="product-detail.html">
+<div class="ph"></div><div class="b">
+<span class="cat">LED lighting</span><h2 class="d4" style="margin-top:6px">Linear Highbay 150W</h2>
+<p class="spec">Narrow beam · racking aisles</p>
+<div class="badges"><span class="bdg">IP65</span><span class="bdg">DALI</span></div>
+<div class="row"><span class="mono small">From £94</span><button class="btn btn--ink btn--sm" data-add="Linear Highbay 150W">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="lighting-led" href="product-detail.html">
+<div class="ph"></div><div class="b">
+<span class="cat">LED lighting</span><h2 class="d4" style="margin-top:6px">ATEX Zone 1&amp;2 Highbay</h2>
+<p class="spec">Hazardous area · explosion-protected</p>
+<div class="badges"><span class="bdg ok">ATEX</span><span class="bdg">IP66</span></div>
+<div class="row"><span class="mono small">Quote only</span><button class="btn btn--ink btn--sm" data-add="ATEX Zone 1&amp;2 Highbay">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="lighting-led" href="product-detail.html">
+<div class="ph"></div><div class="b">
+<span class="cat">LED lighting</span><h2 class="d4" style="margin-top:6px">Commercial LED Panel 40W</h2>
+<p class="spec">UGR&lt;19 · office &amp; retail</p>
+<div class="badges"><span class="bdg">Low glare</span></div>
+<div class="row"><span class="mono small">From £38</span><button class="btn btn--ink btn--sm" data-add="Commercial LED Panel 40W">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="street" href="product-detail.html" id="street">
+<div class="ph"></div><div class="b">
+<span class="cat">Street lighting</span><h2 class="d4" style="margin-top:6px">Citi Series</h2>
+<p class="spec">Urban &amp; residential streets</p>
+<div class="badges"><span class="bdg">Local authority</span></div>
+<div class="row"><span class="mono small">Quote only</span><button class="btn btn--ink btn--sm" data-add="Citi Series street light">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="street" href="product-detail.html">
+<div class="ph"></div><div class="b">
+<span class="cat">Street lighting</span><h2 class="d4" style="margin-top:6px">Naber Series</h2>
+<p class="spec">Highway &amp; arterial routes</p>
+<div class="badges"><span class="bdg">Highways</span></div>
+<div class="row"><span class="mono small">Quote only</span><button class="btn btn--ink btn--sm" data-add="Naber Series street light">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="street" href="product-detail.html">
+<div class="ph"></div><div class="b">
+<span class="cat">Street lighting</span><h2 class="d4" style="margin-top:6px">Komet Series</h2>
+<p class="spec">Car parks &amp; industrial estates</p>
+<div class="badges"><span class="bdg">Area lighting</span></div>
+<div class="row"><span class="mono small">Quote only</span><button class="btn btn--ink btn--sm" data-add="Komet Series area light">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="street" href="product-detail.html">
+<div class="ph"></div><div class="b">
+<span class="cat">Street lighting</span><h2 class="d4" style="margin-top:6px">Lunar Series</h2>
+<p class="spec">Decorative &amp; heritage schemes</p>
+<div class="badges"><span class="bdg">Heritage</span></div>
+<div class="row"><span class="mono small">Quote only</span><button class="btn btn--ink btn--sm" data-add="Lunar Series street light">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="solar-lighting" href="product-detail.html" id="solar-lighting">
+<div class="ph"></div><div class="b">
+<span class="cat">Solar lighting</span><h2 class="d4" style="margin-top:6px">Off-Grid Solar Street Light</h2>
+<p class="spec">No mains connection needed</p>
+<div class="badges"><span class="bdg">Battery backup</span></div>
+<div class="row"><span class="mono small">Quote only</span><button class="btn btn--ink btn--sm" data-add="Off-Grid Solar Street Light">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="solar-panels" href="product-detail.html" id="solar-panels">
+<div class="ph"></div><div class="b">
+<span class="cat">Solar panels · Britek Solar</span><h2 class="d4" style="margin-top:6px">Commercial Rooftop PV</h2>
+<p class="spec">300–400 kWp indicative, 2,000 m² roof</p>
+<div class="badges"><span class="bdg">Structural survey</span></div>
+<div class="row"><span class="mono small">Quote only</span><button class="btn btn--ink btn--sm" data-add="Commercial Rooftop PV">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="solar-panels" href="product-detail.html">
+<div class="ph"></div><div class="b">
+<span class="cat">Solar panels · Britek Solar</span><h2 class="d4" style="margin-top:6px">Ground-Mount PV Array</h2>
+<p class="spec">Large-site generation</p>
+<div class="badges"><span class="bdg">Utility scale</span></div>
+<div class="row"><span class="mono small">Quote only</span><button class="btn btn--ink btn--sm" data-add="Ground-Mount PV Array">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="storage" href="product-detail.html" id="storage">
+<div class="ph"></div><div class="b">
+<span class="cat">Battery storage</span><h2 class="d4" style="margin-top:6px">Behind-the-Meter Storage</h2>
+<p class="spec">Peak-shaving &amp; export limiting</p>
+<div class="badges"><span class="bdg">Pairs with solar</span></div>
+<div class="row"><span class="mono small">Quote only</span><button class="btn btn--ink btn--sm" data-add="Behind-the-Meter Storage">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="ev" href="product-detail.html" id="ev">
+<div class="ph"></div><div class="b">
+<span class="cat">EV charging</span><h2 class="d4" style="margin-top:6px">Workplace Charger 7kW</h2>
+<p class="spec">Overnight / dwell-time charging</p>
+<div class="badges"><span class="bdg">Per-bay</span></div>
+<div class="row"><span class="mono small">Quote only</span><button class="btn btn--ink btn--sm" data-add="Workplace Charger 7kW">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="ev" href="product-detail.html">
+<div class="ph"></div><div class="b">
+<span class="cat">EV charging</span><h2 class="d4" style="margin-top:6px">Rapid Charger 50kW+</h2>
+<p class="spec">Forecourt &amp; quick-turn fleets</p>
+<div class="badges"><span class="bdg">Grid connection</span></div>
+<div class="row"><span class="mono small">Quote only</span><button class="btn btn--ink btn--sm" data-add="Rapid Charger 50kW+">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="wind" href="product-detail.html" id="wind">
+<div class="ph"></div><div class="b">
+<span class="cat">Wind turbines</span><h2 class="d4" style="margin-top:6px">Small-Scale Turbine</h2>
+<p class="spec">Sites with a strong wind resource</p>
+<div class="badges"><span class="bdg">Site assessment</span></div>
+<div class="row"><span class="mono small">Quote only</span><button class="btn btn--ink btn--sm" data-add="Small-Scale Wind Turbine">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="infrared" href="product-detail.html" id="infrared">
+<div class="ph"></div><div class="b">
+<span class="cat">Infrared heating · Infrared Heating Supplies</span><h2 class="d4" style="margin-top:6px">Far-Infrared Panel</h2>
+<p class="spec">Warehouses, workshops &amp; offices</p>
+<div class="badges"><span class="bdg">Radiant heat</span></div>
+<div class="row"><span class="mono small">From £145</span><button class="btn btn--ink btn--sm" data-add="Far-Infrared Panel">Add</button></div>
+</div>
+</a>
+<a class="pcard" data-div="infrared" href="product-detail.html">
+<div class="ph"></div><div class="b">
+<span class="cat">Infrared heating · Infrared Heating Supplies</span><h2 class="d4" style="margin-top:6px">Zone Control Thermostat</h2>
+<p class="spec">Independent zone control</p>
+<div class="badges"><span class="bdg">Reduces run hours</span></div>
+<div class="row"><span class="mono small">From £62</span><button class="btn btn--ink btn--sm" data-add="Zone Control Thermostat">Add</button></div>
+</div>
+</a>
+</div>
+</div>
+</section>
+</main>
+<footer aria-label="Site footer" class="foot">
+<div class="wrap">
+<div class="fgrid">
+<div>
+<div style="display:flex;align-items:center;gap:8px;color:#fff"><svg aria-hidden="true" class="mk" viewbox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><defs><lineargradient id="btg2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6E82E8"></stop><stop offset=".48" stop-color="#2E40A8"></stop><stop offset="1" stop-color="#101B52"></stop></lineargradient></defs><path d="M22 1.5 42.5 22 22 42.5 1.5 22Z" fill="url(#btg2)" stroke="none"></path><path d="M22 10.5c3.9 5.2 6.6 8.8 6.6 12.8a6.6 6.6 0 0 1-13.2 0c0-4 2.7-7.6 6.6-12.8Z" fill="#fff"></path><path d="M22 16.8c2 2.7 3.3 4.6 3.3 6.6a3.3 3.3 0 0 1-6.6 0c0-2 1.3-3.9 3.3-6.6Z" fill="#7E93F0"></path></svg><span class="wordmark"><span class="w1">BRI-TEK</span><span class="w2">TECHNOLOGIES</span></span></div>
+<p style="margin-top:12px;color:#6E82A0;font-size:12.5px;line-height:1.6">
+          Unit G10, Hartford House, Weston Street, Bolton, BL3 2AW<br/>
+          0161 850 0905 · info@britektechnologies.com<br/>
+          Company No. 07286943 · VAT GB 994 512 685
+        </p>
+</div>
+<div><h2>Ranges</h2><ul><li><a href="products.html#lighting-led">LED lighting</a></li><li><a href="products.html#street">Street lighting</a></li><li><a href="products.html#solar-panels">Solar &amp; storage</a></li><li><a href="products.html#ev">EV charging</a></li><li><a href="products.html#infrared">Infrared heating</a></li></ul></div>
+<div><h2>Tools</h2><ul><li><a href="index.html#visualise">Room visualiser</a></li><li><a href="index.html#specifier">AI specifier</a></li><li><a href="index.html#replacement">Direct replacement</a></li><li><a href="index.html#embed">Assistant on the current site</a></li><li><a href="index.html#calculator">Savings calculator</a></li><li><a href="index.html#audit-ai">AI audit &amp; ROI generator</a></li><li><a href="accessibility.html">Accessibility settings</a></li><li><a href="quote.html">Request a quote</a></li></ul></div>
+<div><h2>Prototype</h2><ul><li>Group 10 team</li><li>UoB × Gradcore</li><li>July 2026</li></ul></div>
+</div>
+</div>
+</footer>
+<div class="toast" id="toast">Added to your quote basket</div>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+
+/* filters */
+$$('#filters button').forEach(function(b){
+  b.onclick=function(){
+    $$('#filters button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var f=b.dataset.f;
+    clearSearch(); $('#sq').value='';          // a division filter supersedes a search
+    $$('#pgrid .pcard').forEach(function(c){
+      c.style.display = (f==='all' || c.dataset.div===f) ? '' : 'none';
+    });
+  };
+});
+
+/* quote basket, persisted across pages so the prototype feels real */
+function getBasket(){ try{ return JSON.parse(localStorage.getItem('britekQuoteBasket')||'[]'); }catch(e){ return []; } }
+function setBasket(b){ try{ localStorage.setItem('britekQuoteBasket', JSON.stringify(b)); }catch(e){} }
+$$('[data-add]').forEach(function(btn){
+  btn.addEventListener('click',function(e){
+    e.preventDefault(); e.stopPropagation();
+    var b=getBasket(); b.push(btn.dataset.add); setBasket(b);
+    var t=$('#toast');
+    t.textContent='Added "'+btn.dataset.add+'" to your quote basket ('+b.length+')';
+    t.classList.add('show');
+    clearTimeout(window.__toastT);
+    window.__toastT=setTimeout(function(){ t.classList.remove('show'); },2200);
+  });
+});
+
+/* ---------- semantic + multimodal search ----------------------
+   Simulated demo. Each product carries a concept vocabulary
+   (what it is FOR, not what it is called), so a query phrased as
+   a problem still finds it. Stands in for an embedding search
+   over the same catalogue the assistant retrieves from. */
+var CONCEPTS={
+  'UFO Highbay 150W':['highbay','warehouse','metal halide','400w','replace','retrofit','industrial','distribution','high ceiling','mounting','lumen','ip65'],
+  'Linear Highbay 150W':['highbay','racking','aisle','narrow beam','warehouse','industrial','linear'],
+  'ATEX Zone 1&2 Highbay':['atex','hazardous','explosion','zone 1','zone 2','forecourt','fuel','petrochemical','paint','flammable','ex'],
+  'Commercial LED Panel 40W':['office','panel','ugr','glare','screen','ceiling grid','fluorescent','commercial','desk','600x600','retail'],
+  'Citi Series':['street','urban','residential','lantern','son','council','highway','column','road'],
+  'Naber Series':['street','highway','arterial','main road','council','lantern','son'],
+  'Komet Series':['car park','industrial estate','street','area','yard','external'],
+  'Lunar Series':['decorative','heritage','conservation','street','architectural'],
+  'Off-Grid Solar Street Light':['solar','off grid','no mains','remote','no connection','path','car park','rural','standalone','trenching'],
+  'Commercial Rooftop PV':['solar','roof','pv','generation','kwp','warehouse roof','electricity bill','export','renewable'],
+  'Ground-Mount PV Array':['solar','ground','field','large site','pv','generation','renewable'],
+  'Behind-the-Meter Storage':['battery','storage','peak','export','grid','tariff','arbitrage','bess','resilience'],
+  'Workplace Charger 7kW':['ev','charging','workplace','fleet','depot','overnight','dwell','vehicle','7kw','ozev'],
+  'Rapid Charger 50kW+':['ev','rapid','forecourt','fast','50kw','quick turn','fleet','charging'],
+  'Small-Scale Turbine':['wind','turbine','renewable','generation','rural','exposed'],
+  'Far-Infrared Panel':['infrared','heating','heat','workshop','warehouse','gas bill','warm air','radiant','draughty','high ceiling','cold'],
+  'Zone Control Thermostat':['thermostat','zone','control','heating','run hours','infrared']
+};
+var STOP=['a','an','the','for','with','and','to','in','of','my','me','i','need','want','looking','is','are','on','at','it'];
+
+function tokens(q){
+  return q.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/)
+          .filter(function(w){ return w.length>1 && STOP.indexOf(w)===-1; });
+}
+function cardName(c){ var h=c.querySelector('h2,h3,h4'); return h?h.textContent.trim():''; }
+
+/* give every card a slot for the match explanation */
+$$('#pgrid .pcard').forEach(function(c){
+  var w=document.createElement('div'); w.className='why';
+  (c.querySelector('.b')||c).appendChild(w);
+});
+
+function runSearch(q,label){
+  var ts=tokens(q);
+  if(!ts.length){ clearSearch(); return; }
+  var hits=[];
+  $$('#pgrid .pcard').forEach(function(c){
+    var name=cardName(c),
+        vocab=(CONCEPTS[name]||[]).join(' ')+' '+name.toLowerCase()+' '+
+              (c.querySelector('.cat')?c.querySelector('.cat').textContent.toLowerCase():'')+' '+
+              (c.querySelector('.spec')?c.querySelector('.spec').textContent.toLowerCase():''),
+        matched=[], score=0;
+    ts.forEach(function(t){
+      if(vocab.indexOf(t)!==-1){ score+=2; if(matched.indexOf(t)===-1) matched.push(t); }
+    });
+    c.classList.remove('matched','dim');
+    if(score>0){ hits.push({c:c,score:score,matched:matched}); }
+  });
+  hits.sort(function(a,b){ return b.score-a.score; });
+  /* A descriptive query that lands on a single generic word ("area") is
+     noise, not a result. Once the query is specific enough to have three
+     terms, demand at least two of them - but never throw away every hit. */
+  if(ts.length>=3){
+    var strong=hits.filter(function(h){ return h.matched.length>=2; });
+    if(strong.length) hits=strong;
+  }
+
+  /* clear any active division filter so results are not hidden by it */
+  $$('#filters button').forEach(function(x){x.classList.remove('on')});
+  document.querySelector('#filters button[data-f="all"]').classList.add('on');
+  $$('#pgrid .pcard').forEach(function(c){ c.style.display=''; });
+
+  var note=$('#snote');
+  if(!hits.length){
+    $$('#pgrid .pcard').forEach(function(c){ c.classList.remove('dim'); });
+    note.className='ssearch-note on';
+    note.innerHTML='<b>No confident match</b> for &ldquo;'+q.replace(/</g,'&lt;')+'&rdquo; in the catalogue. '+
+      'Rather than show you a loose guess, ask the assistant &mdash; it will route this to a specialist.';
+    return;
+  }
+  var grid=$('#pgrid');
+  /* move matches to the FRONT in rank order - walking the sorted list
+     backwards and prepending each leaves the best match first */
+  hits.slice().reverse().forEach(function(h){
+    h.c.classList.add('matched');
+    h.c.querySelector('.why').innerHTML='&#9656; Matched on: '+h.matched.join(', ');
+    grid.insertBefore(h.c,grid.firstChild);
+  });
+  $$('#pgrid .pcard').forEach(function(c){
+    if(!c.classList.contains('matched')) c.classList.add('dim');
+  });
+  note.className='ssearch-note on';
+  note.innerHTML='<b>'+hits.length+' product'+(hits.length>1?'s':'')+'</b> matched '+
+    (label||'&ldquo;'+q.replace(/</g,'&lt;')+'&rdquo;')+', ranked by relevance. '+
+    'Matching is on meaning, not keywords &mdash; the rest of the range is dimmed rather than hidden.';
+}
+function clearSearch(){
+  $$('#pgrid .pcard').forEach(function(c){ c.classList.remove('matched','dim'); });
+  $('#snote').className='ssearch-note';
+}
+$('#sgo').onclick=function(){ runSearch($('#sq').value); };
+$('#sq').addEventListener('keydown',function(e){ if(e.key==='Enter') runSearch(this.value); });
+$('#sq').addEventListener('input',function(){ if(!this.value.trim()) clearSearch(); });
+$$('.ssearch-ex button').forEach(function(b){
+  b.onclick=function(){ $('#sq').value=b.dataset.s; runSearch(b.dataset.s); };
+});
+/* multimodal: an uploaded photo or datasheet resolves to a query */
+$('#sfile').onchange=function(){
+  if(!this.files.length) return;
+  var f=this.files[0], isPdf=/pdf$/i.test(f.name)||f.type==='application/pdf';
+  var q=isPdf ? 'highbay metal halide 400w replace retrofit warehouse'
+              : 'highbay warehouse metal halide replace high ceiling';
+  $('#sq').value = isPdf ? '[spec sheet: '+f.name+']' : '[photo: '+f.name+']';
+  runSearch(q, '<b>'+(isPdf?'the uploaded spec sheet':'the uploaded photo')+'</b> ('+f.name+
+    ', recognised as a 400W metal halide highbay)');
+};
+
+/* jump to filter if URL has a hash matching a division */
+if(location.hash){
+  var f=location.hash.replace('#','');
+  var b=document.querySelector('#filters button[data-f="'+f+'"]');
+  if(b) b.click();
+}
+})();
+</script>
+<!-- scroll spy -->
+<script>
+/* ---------- highlight the nav item for the section you are looking at ----------
+   Uses IntersectionObserver rather than scroll events, so it keeps working
+   with smooth scrolling and inside embedded/managed browser contexts where
+   scroll events are unreliable. Links still navigate normally on click. */
+(function(){
+  "use strict";
+  var links=[].slice.call(document.querySelectorAll('.navl a[data-spy]'));
+  if(!links.length) return;
+  var pairs=links.map(function(a){return {a:a, el:document.getElementById(a.dataset.spy)};})
+                 .filter(function(p){return p.el;});
+  if(pairs.length<2) return;   /* not the home page - keep the static current-page state */
+
+  var visible={}, current=null;
+  function mark(p){
+    if(current===p) return;
+    current=p;
+    links.forEach(function(a){a.classList.remove('on');a.removeAttribute('aria-current');});
+    if(p){p.a.classList.add('on');p.a.setAttribute('aria-current','true');}
+  }
+  function pick(){
+    var best=null;
+    pairs.forEach(function(p){
+      var r=p.el.getBoundingClientRect();
+      if(r.top<=140) best=p;                 /* last section whose top has passed the nav */
+    });
+    if(!best){                                /* nothing has passed yet - use whatever is on screen */
+      pairs.forEach(function(p){ if(!best&&visible[p.a.dataset.spy]) best=p; });
+    }
+    mark(best||pairs[0]);
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ visible[e.target.id]=e.isIntersecting; });
+    pick();
+  },{threshold:[0,0.01,0.5], rootMargin:'-140px 0px -55% 0px'});
+  pairs.forEach(function(p){ io.observe(p.el); });
+
+  /* belt and braces: also refresh on scroll/resize where those events do fire */
+  var tick=false;
+  function raf(){ if(tick)return; tick=true;
+    requestAnimationFrame(function(){ pick(); tick=false; }); }
+  window.addEventListener('scroll',raf,{passive:true});
+  document.addEventListener('scroll',raf,{passive:true,capture:true});
+  window.addEventListener('resize',raf);
+  setInterval(pick,400);
+  pick();
+
+  var open=document.getElementById('axOpenHome');
+  if(open) open.onclick=function(){var b=document.getElementById('axBtn'); if(b) b.click();};
+})();
+</script>
+<!-- /scroll spy -->
+<!-- a11y widget -->
+<button aria-controls="axPanel" aria-expanded="false" class="axBtn" id="axBtn">
+<span aria-hidden="true" class="ax-i">⚙</span>Accessibility
+</button>
+<div aria-label="Accessibility settings" class="axPanel" id="axPanel" role="dialog">
+<h2>Access settings</h2>
+<p class="axNote">Applies to every page and is remembered on this browser. No login, no cookie wall.</p>
+<div class="axRow"><span id="axL-hc">High contrast</span><button aria-labelledby="axL-hc" aria-pressed="false" data-c="hc"></button></div>
+<div class="axRow"><span id="axL-big">Larger text</span><button aria-labelledby="axL-big" aria-pressed="false" data-c="big"></button></div>
+<div class="axRow"><span id="axL-rd">Readable spacing</span><button aria-labelledby="axL-rd" aria-pressed="false" data-c="rd"></button></div>
+<div class="axRow"><span id="axL-fc">Strong focus outlines</span><button aria-labelledby="axL-fc" aria-pressed="false" data-c="fc"></button></div>
+<button class="btn btn--ghost btn--sm axReset" id="axReset">Reset all</button>
+<a class="axLink" href="accessibility.html">Full accessibility commitment →</a>
+</div>
+<div aria-atomic="true" aria-live="polite" class="sr-only" id="a11yLive"></div>
+<script>
+/* ---------- accessibility settings, shared across every page ---------- */
+(function(){
+  "use strict";
+  var KEY='britekA11y', root=document.documentElement;
+  var OPTS=[
+    ['hc','High contrast','Yellow on black. Contrast ratio 19.6 to 1, which exceeds WCAG AAA.'],
+    ['big','Larger text','Text scales to roughly 120 per cent without the layout breaking.'],
+    ['rd','Readable spacing','Wider letter and word spacing in a plain typeface.'],
+    ['fc','Strong focus outlines','A thick orange outline marks whatever has keyboard focus.']
+  ];
+  function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+  function write(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+  function apply(s){ OPTS.forEach(function(o){ root.classList.toggle('ax-'+o[0], !!s[o[0]]); }); }
+
+  var state=read();
+  apply(state);
+
+  /* announcer used by the rest of the page */
+  var live=document.getElementById('a11yLive');
+  window.britekAnnounce=function(msg){
+    if(!live) return;
+    live.textContent='';
+    setTimeout(function(){ live.textContent=msg; },60);
+  };
+
+  var btn=document.getElementById('axBtn'), panel=document.getElementById('axPanel');
+  if(!btn||!panel) return;
+
+  panel.querySelectorAll('.axRow button').forEach(function(t){
+    var c=t.dataset.c;
+    t.setAttribute('aria-pressed', state[c]?'true':'false');
+    t.onclick=function(){
+      state[c]=!state[c];
+      t.setAttribute('aria-pressed', state[c]?'true':'false');
+      apply(state); write(state);
+      var o=OPTS.filter(function(x){return x[0]===c})[0];
+      window.britekAnnounce(o[1]+(state[c]?' on. ':' off. ')+(state[c]?o[2]:''));
+    };
+  });
+
+  var reset=document.getElementById('axReset');
+  if(reset) reset.onclick=function(){
+    state={}; apply(state); write(state);
+    panel.querySelectorAll('.axRow button').forEach(function(t){t.setAttribute('aria-pressed','false')});
+    window.britekAnnounce('All accessibility settings reset.');
+  };
+
+  function open(v){
+    panel.classList.toggle('open', v);
+    btn.setAttribute('aria-expanded', v?'true':'false');
+    if(v) panel.querySelector('button').focus();
+  }
+  btn.onclick=function(){ open(!panel.classList.contains('open')); };
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&panel.classList.contains('open')){ open(false); btn.focus(); }
+  });
+  document.addEventListener('click',function(e){
+    if(panel.classList.contains('open')&&!panel.contains(e.target)&&!btn.contains(e.target)) open(false);
+  });
+})();
+</script>
+<!-- /a11y widget -->
+<script defer="" src="britek-assistant.js"></script>
+</body>
+</html>

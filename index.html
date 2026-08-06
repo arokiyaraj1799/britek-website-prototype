@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta name="description" content="LED lighting, solar PV, battery storage, EV charging, street lighting and far-infrared heating from a UK manufacturer in Bolton. Surveyed, supplied, installed and financed — see the saving before you ask for a quote.">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Bri-Tek Technologies — Prototype</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --paper:#F0F3F8; --paper2:#FFFFFF; --paper3:#E5EAF3;
+  --ink:#0E1723; --ink2:#56657A; --ink3:#5F6D80; --line:#D9E1EC;
+  --blue:#1E3A8F; --blue-d:#14265E; --blue-l:#E9EEFA; --blue-m:#3D57C4; --glow2:#A9BEEE;
+  --leaf:#0E7A56; --leaf2:#E4F3EC;
+  --amber:#C9821A; --amber-l:#FCEFDA;
+  --r:12px; --r2:16px;
+  --ff-d:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --ff-b:'Instrument Sans',system-ui,sans-serif;
+  --ff-m:'IBM Plex Mono',monospace;
+  --shadow:0 1px 2px rgba(14,23,35,.04),0 8px 20px -10px rgba(14,23,35,.14);
+  --shadow-l:0 2px 6px rgba(14,23,35,.05),0 24px 50px -22px rgba(14,23,35,.24);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--ff-b);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer}
+img{max-width:100%}
+a{color:inherit}
+.d1{font-family:var(--ff-d);font-weight:800;letter-spacing:-.036em;line-height:1.04;font-size:clamp(34px,5vw,64px)}
+.d2{font-family:var(--ff-d);font-weight:700;letter-spacing:-.03em;line-height:1.08;font-size:clamp(26px,3.2vw,42px)}
+.d3{font-family:var(--ff-d);font-weight:700;letter-spacing:-.02em;line-height:1.18;font-size:clamp(18px,1.6vw,23px)}
+.d4{font-family:var(--ff-d);font-weight:700;letter-spacing:-.01em;font-size:16.5px;line-height:1.3}
+.lead{font-size:clamp(15.5px,1.3vw,18.5px);color:var(--ink2);line-height:1.6;max-width:58ch}
+.small{font-size:13.8px;color:var(--ink2);line-height:1.55}
+.kick{font-family:var(--ff-m);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-m)}
+.mono{font-family:var(--ff-m)}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.sec{padding:clamp(48px,7vh,92px) 0}
+.sec--tight{padding:clamp(28px,4vh,48px) 0}
+.sec--paper2{background:var(--paper2)}
+.sec--paper3{background:var(--paper3)}
+.sec--navy{background:linear-gradient(150deg,#16243F,#0D1526);color:#EAEFF8}
+.head{max-width:660px;margin-bottom:clamp(26px,4vh,44px)}
+.head.center{margin-left:auto;margin-right:auto}
+.head .kick{margin-bottom:12px;display:block}
+.head .lead{margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:14.5px;transition:.2s;white-space:nowrap}
+.btn--ink{background:var(--ink);color:var(--paper2)}
+.btn--ink:hover{background:#000;transform:translateY(-1px)}
+.btn--glow{background:var(--blue);color:#fff}
+.btn--glow:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn--ghost{border:1px solid var(--line);background:var(--paper2);color:var(--ink)}
+.btn--ghost:hover{border-color:var(--ink3)}
+.btn--sm{padding:9px 15px;font-size:13px}
+.card{background:var(--paper2);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.card--flat{background:transparent;box-shadow:none;border:1px solid var(--line)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.frame{background:var(--paper2);border-radius:var(--r2);box-shadow:var(--shadow-l);overflow:hidden}
+.pad{padding:clamp(18px,2.2vw,30px)}
+.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;flex-wrap:nowrap;gap:6px;padding:6px 6px 6px 14px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px) saturate(1.3);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);max-width:calc(100vw - 24px)}
+.brand{display:flex;align-items:center;gap:8px;padding-right:8px;text-decoration:none;color:inherit}
+.mk{width:24px;height:24px;flex-shrink:0;display:block}
+.wordmark{display:flex;flex-direction:column;line-height:1}
+.wordmark .w1{font-family:var(--ff-d);font-weight:800;font-style:italic;letter-spacing:-.02em;font-size:15.5px}
+.wordmark .w2{font-family:var(--ff-m);font-size:6px;letter-spacing:.28em;color:var(--ink3);margin-top:2px}
+.navl{display:flex;gap:1px;align-items:center;flex-wrap:nowrap}
+.navl a{font-size:12.5px;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:999px;transition:.16s;white-space:nowrap;line-height:1}
+.navl a:hover{background:var(--paper3);color:var(--ink)}
+.navl a.on{background:var(--ink);color:var(--paper2)}
+@media(max-width:1080px){.navl{display:none}}
+.hero{position:relative;padding:clamp(112px,16vh,170px) 0 clamp(46px,6vh,80px);overflow:hidden;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;background-position:center top}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(240,243,248,.5) 0%,rgba(240,243,248,.9) 62%,var(--paper) 100%)}
+.hero::before{content:'';position:absolute;left:50%;top:-30%;width:min(1000px,120vw);height:820px;transform:translateX(-50%);pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(233,238,250,.75) 46%,transparent 76%)}
+.hero .wrap{position:relative;z-index:2}
+.hero-pill{display:inline-flex;align-items:center;gap:9px;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 7px;font-size:12.5px;color:var(--ink2);margin-bottom:22px;box-shadow:var(--shadow)}
+.hero-pill b{background:var(--blue-l);color:var(--blue);border-radius:999px;padding:3px 9px;font-size:10.5px;font-family:var(--ff-m);letter-spacing:.1em;text-transform:uppercase}
+.hero-cta{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.hero-note{margin-top:16px;font-size:12.5px;color:var(--ink3)}
+.certs{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+.cert{display:flex;align-items:center;gap:7px;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:var(--ink2)}
+.cert i{width:6px;height:6px;border-radius:50%;background:var(--leaf);display:block}
+.badges2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.wbdg{font-family:var(--ff-d);font-weight:700;font-size:14px;color:var(--ink3);border:1px solid var(--line);background:var(--paper2);padding:9px 16px;border-radius:10px;letter-spacing:-.01em}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.bdg{font-family:var(--ff-m);font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);background:var(--paper);padding:6px 10px;border-radius:999px;color:var(--ink2)}
+.bdg.ok{background:var(--leaf2);border-color:#CBDCC4;color:#3E5A38}
+.divcard{background:var(--paper2);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);border-top:3px solid var(--blue);display:flex;flex-direction:column;transition:.18s;text-decoration:none;color:inherit}
+.divcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-l)}
+.divcard .ic{width:38px;height:38px;border-radius:10px;background:var(--blue-l);color:var(--blue);display:grid;place-items:center;font-size:18px;margin-bottom:12px}
+.divcard .sub{font-family:var(--ff-m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-m);margin-top:8px}
+.funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.fst{padding:20px 16px;background:var(--paper2);border-right:1px solid var(--line);position:relative}
+.fst:last-child{border-right:0;background:var(--blue-l)}
+.fst .n{font-family:var(--ff-d);font-weight:700;font-size:clamp(15px,1.6vw,19px);letter-spacing:-.02em;line-height:1.2}
+.fst .l{font-size:11.5px;color:var(--ink2);margin-top:6px;line-height:1.4}
+.fst .t{font-family:var(--ff-m);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px}
+@media(max-width:900px){.funnel{grid-template-columns:1fr 1fr}}
+.kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.kpi .c{background:var(--paper2);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);text-align:center}
+.kpi .v{font-family:var(--ff-d);font-weight:700;font-size:23px;color:var(--blue)}
+.kpi .l{font-family:var(--ff-m);font-size:9.3px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-top:6px;line-height:1.4}
+@media(max-width:980px){.kpi{grid-template-columns:1fr 1fr}}
+.spec-box{border-radius:var(--r2);overflow:hidden;box-shadow:var(--shadow-l);background:var(--paper2)}
+.spec-in{display:flex;gap:10px;align-items:center;padding:15px 17px;border-bottom:1px solid var(--line);background:var(--paper2)}
+.spec-in .q{flex:1;min-height:24px;font-size:14.5px;color:var(--ink)}
+.spec-in .q.ph{color:var(--ink3)}
+.spec-body{padding:19px;min-height:170px}
+.think{display:inline-flex;gap:5px;align-items:center;color:var(--ink3);font-size:13px}
+.think i{width:6px;height:6px;border-radius:50%;background:var(--ink3);animation:bl 1.2s infinite}
+.think i:nth-child(2){animation-delay:.16s}.think i:nth-child(3){animation-delay:.32s}
+@keyframes bl{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--blue);vertical-align:-3px;animation:cb .8s steps(1) infinite}
+@keyframes cb{50%{opacity:0}}
+.hit{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:15px}
+.hit .h{border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--paper)}
+.hit .h.best{border-color:var(--blue);background:var(--blue-l)}
+.hit .h .t{font-family:var(--ff-d);font-weight:600;font-size:13.5px}
+.hit .h .s{font-family:var(--ff-m);font-size:10px;color:var(--ink2);margin-top:6px;line-height:1.7}
+.hit .h .a{margin-top:10px;font-size:11.5px;font-weight:600;color:var(--blue)}
+.srcline{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--ff-m);font-size:10px;color:var(--ink3);letter-spacing:.04em}
+.calc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border-radius:var(--r2);overflow:hidden;box-shadow:var(--shadow-l)}
+.calc-l{background:var(--paper2);padding:24px}
+.calc-r{background:linear-gradient(155deg,#16243F,#0D1526);color:#EAEFF8;padding:28px;position:relative;overflow:hidden}
+.calc-r::before{content:'';position:absolute;right:-16%;top:-30%;width:70%;height:80%;background:radial-gradient(closest-side,rgba(96,133,235,.34),transparent);pointer-events:none}
+.fld{margin-bottom:14px;position:relative;z-index:2}
+.fld select,.fld input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:14px;font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.big{font-family:var(--ff-d);font-weight:600;letter-spacing:-.035em;line-height:1;font-size:clamp(36px,4.6vw,58px);color:#fff;position:relative;z-index:2}
+.big .u{font-size:.42em;color:var(--glow2)}
+.sub-l{font-family:var(--ff-m);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8FA1C0;margin-top:9px;position:relative;z-index:2}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px;padding-top:19px;border-top:1px solid rgba(255,255,255,.13);position:relative;z-index:2}
+.mini .v{font-family:var(--ff-d);font-weight:600;font-size:19px;color:#fff}
+.mini .v small{font-size:11px;color:#8FA1C0;margin-left:3px;font-weight:400}
+.mini .k{font-family:var(--ff-m);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#8FA1C0;margin-top:4px}
+.calc-foot{margin-top:20px;display:flex;gap:11px;align-items:center;flex-wrap:wrap;position:relative;z-index:2}
+.calc-note{font-size:11.5px;color:#8FA1C0;margin-top:13px;line-height:1.5;position:relative;z-index:2}
+.casebox{border-radius:16px;background:var(--paper3);padding:17px}
+.casebox .ph{height:90px;border-radius:11px;margin-bottom:12px;background:linear-gradient(140deg,#243040,#39516E 55%,#7E6238);position:relative;overflow:hidden}
+.casebox .ph::after{content:'';position:absolute;left:12%;top:-30%;width:44%;height:150%;background:radial-gradient(closest-side,rgba(255,214,160,.55),transparent)}
+.metrics{display:flex;gap:16px;margin-top:11px;flex-wrap:wrap}
+.metrics div{min-width:70px}
+.metrics .n{font-family:var(--ff-d);font-weight:600;font-size:19px;color:var(--leaf)}
+.metrics .l{font-family:var(--ff-m);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-top:3px}
+.foot{background:#0B1526;color:#9FB0C9;padding:clamp(40px,5vh,64px) 0 30px}
+.foot a{color:#9FB0C9;text-decoration:none}
+.foot .d2{color:var(--paper2)}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:22px;margin-top:36px;padding-top:28px;border-top:1px solid #1D2C45;font-size:13px}
+.fgrid h2{font-family:var(--ff-m);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#6E82A0;margin-bottom:11px}
+.fgrid ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.chain .c{background:var(--paper2);border-radius:var(--r);padding:18px 14px;box-shadow:var(--shadow);text-align:center;position:relative}
+.chain .c .num{font-family:var(--ff-m);font-size:10px;color:var(--blue-m);letter-spacing:.12em}
+.chain .c h3{margin-top:8px}
+.chain .c p{margin-top:6px}
+.chain .arrow{display:none}
+@media(min-width:981px){.chain .c:not(:last-child)::after{content:'\2192';position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:16px;z-index:2}}
+@media(max-width:980px){.chain{grid-template-columns:1fr 1fr}}
+/* ---- journeys ---- */
+.jlist{list-style:none;margin-top:15px;display:flex;flex-direction:column;gap:9px}
+.jlist li{font-size:13.5px;color:var(--ink2);line-height:1.5}
+/* ---- room visualiser ---- */
+.viz{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;border-radius:var(--r2);overflow:hidden;box-shadow:var(--shadow-l);background:var(--paper2)}
+.scene{position:relative;aspect-ratio:16/10;overflow:hidden;--kc:#FFE9CE;--ki:.6;--amb:#0E1219;background:var(--amb)}
+.scene .ceil{position:absolute;inset:0 0 62% 0;background:linear-gradient(180deg,#0A0D13,#141A24)}
+.scene .wall{position:absolute;left:0;right:0;top:16%;height:46%;background:linear-gradient(180deg,#171E29,#1E2733)}
+.scene .floor{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(180deg,#242D3A,#11161E)}
+.scene .horizon{position:absolute;left:0;right:0;top:62%;height:1px;background:rgba(255,255,255,.07)}
+.rig{position:absolute;left:0;right:0;top:11%;display:flex;justify-content:space-evenly;padding:0 8%}
+.lum{width:var(--lw,58px);height:var(--lh,9px);border-radius:var(--lr,5px);background:var(--kc);
+  box-shadow:0 0 calc(22px * var(--ki)) calc(7px * var(--ki)) color-mix(in srgb, var(--kc) 55%, transparent);
+  position:relative;transition:.4s}
+.cone{position:absolute;left:50%;top:100%;width:210%;height:300px;transform:translateX(-50%);
+  background:linear-gradient(180deg, color-mix(in srgb, var(--kc) 42%, transparent), transparent 78%);
+  clip-path:polygon(41% 0,59% 0,100% 100%,0 100%);opacity:var(--ki);filter:blur(4px);pointer-events:none;transition:.4s}
+.pools{position:absolute;left:0;right:0;bottom:14%;display:flex;justify-content:space-evenly;padding:0 4%}
+.pool{width:26%;height:50px;border-radius:50%;filter:blur(11px);transition:.4s;
+  background:radial-gradient(closest-side, var(--kc), transparent);opacity:calc(var(--ki) * .72)}
+.props{position:absolute;left:0;right:0;bottom:12%;height:46%;pointer-events:none}
+.pr{position:absolute;bottom:0;background:#2A3441;border-radius:3px;box-shadow:inset 0 10px 18px -10px var(--kc)}
+.scene .lux{position:absolute;left:14px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-family:var(--ff-m);font-size:10px;letter-spacing:.1em;color:#E9EEF7;background:rgba(10,14,20,.66);
+  border:1px solid rgba(255,255,255,.13);padding:5px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.chip b{color:var(--glow2);font-weight:500}
+.viz-ctl{padding:20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:15px;overflow:auto}
+.ctl-l{font-family:var(--ff-m);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:7px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{padding:8px 7px;border-radius:11px;border:1px solid var(--line);font-size:12px;font-weight:500;
+  color:var(--ink2);background:var(--paper);transition:.16s;text-align:center}
+.seg button.on{background:var(--ink);color:var(--paper2);border-color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--blue);height:20px}
+.kstrip{height:7px;border-radius:4px;margin-top:5px;background:linear-gradient(90deg,#FFB870,#FFD5A6,#FFE9CE,#FDF6EE,#EEF3FF,#DBE8FF)}
+.ends{display:flex;justify-content:space-between;font-family:var(--ff-m);font-size:9.5px;color:var(--ink3);margin-top:5px}
+.readout{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--ff-m);font-size:12px;color:var(--ink2)}
+.readout b{font-family:var(--ff-d);font-size:16px;color:var(--ink);font-weight:600}
+@media(max-width:980px){.viz{grid-template-columns:1fr}.viz-ctl{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:980px){.g3,.g4,.g5{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.kpi{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}.funnel{grid-template-columns:1fr}}
+.chatbtn{position:fixed;right:20px;bottom:20px;z-index:90;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;box-shadow:var(--shadow-l);display:grid;place-items:center;font-size:23px;transition:.2s}
+.chatbtn:hover{transform:scale(1.06)}
+.chatpanel{position:fixed;right:20px;bottom:88px;z-index:90;width:336px;max-width:calc(100vw - 40px);height:430px;max-height:calc(100vh - 140px);background:var(--paper2);border-radius:18px;box-shadow:var(--shadow-l);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.chatpanel.open{display:flex}
+.chat-h{background:var(--blue-d);color:#fff;padding:12px 15px;display:flex;align-items:center;gap:10px}
+.chat-h .dot{width:8px;height:8px;border-radius:50%;background:#4ADE80;flex-shrink:0}
+.chat-h b{font-family:var(--ff-d);font-size:13.5px;display:block}
+.chat-h span{font-size:10.5px;color:#B7C6DC}
+.chat-h .x{margin-left:auto;cursor:pointer;color:#B7C6DC;font-size:16px}
+.chat-body{flex:1;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:9px;background:var(--paper)}
+.msg{max-width:84%;padding:9px 12px;border-radius:14px;font-size:12.8px;line-height:1.5}
+.msg.bot{background:var(--paper2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 13px 9px;background:var(--paper)}
+.chat-quick button{font-size:11px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper2);color:var(--ink2)}
+.chat-quick button:hover{border-color:var(--blue-m);color:var(--blue-m)}
+.chat-in{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--paper2)}
+.chat-in input{flex:1;border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:12.5px;min-width:0}
+.chat-in button{background:var(--blue);color:#fff;width:34px;height:34px;border-radius:50%;flex-shrink:0;display:grid;place-items:center}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+/* ===== NINA: spec-replacement + embeddable assistant ===== */
+/* variables Nina's blocks rely on */
+:root{--navy:#12295C;--navy-d:#0A1836;--navy-dd:#06102A;--navy-t:#EEF2F8;--line2:#C6CFD9}
+.xref thead th.ours{background:var(--navy);color:#fff}
+.xref td.ours{background:var(--navy-t);font-weight:500;color:var(--ink)}
+.mtag{display:inline-block;font-family:var(--ff-m);font-size:9.5px;letter-spacing:.12em; text-transform:uppercase;padding:3px 8px;border:1px solid var(--line2); color:var(--ink3);margin-left:8px;white-space:nowrap;}
+.mtag.eq{border-color:var(--leaf);color:#155238;background:var(--leaf2)}
+.mtag.up{border-color:var(--navy);color:var(--navy);background:var(--navy-t)}
+.mtag.ck{border-color:#A8791F;color:#7A5714;background:#F7F1E4}
+
+/* ---------- R. DIRECT REPLACEMENT TABLE ---------- */ .xref{border:1px solid var(--line);background:var(--paper);overflow-x:auto}
+.xref table{border-collapse:collapse;width:100%;min-width:640px}
+.xref th,.xref td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line); font-size:13.5px;vertical-align:top;}
+.xref thead th{background:var(--paper2);font-family:var(--ff-m);font-size:10px; letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);font-weight:500;}
+.xref thead th.ours{background:var(--navy);color:#fff}
+.xref tbody th{font-family:var(--ff-b);font-weight:500;color:var(--ink2);width:26%; background:var(--paper2);}
+.xref td.ours{background:var(--navy-t);font-weight:500;color:var(--ink)}
+.xref tr:last-child th,.xref tr:last-child td{border-bottom:0}
+.confbar{height:4px;background:var(--paper3);margin-top:8px;overflow:hidden}
+.confbar i{display:block;height:100%;background:var(--navy)}
+/* ---------- E. EMBED / CONTINGENCY SNIPPET ---------- */ .embed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line)}
+
+.embed-l{padding:28px;background:var(--paper)}
+.embed-r{padding:28px;background:var(--paper2);border-left:1px solid var(--line)}
+
+.snippet{background:var(--navy-dd);color:#DCE6F5;padding:16px 18px; font-family:var(--ff-m);font-size:11.5px;line-height:1.75; white-space:pre-wrap;word-break:break-word;margin-top:14px;position:relative;}
+.snippet .tag{color:#8FB4FF}
+.snippet .att{color:#9DD8B4}
+.snippet .str{color:#F2C88B}
+.copybtn{margin-top:12px;border:1px solid var(--line2);padding:9px 15px;font-size:12.5px; color:var(--ink2);transition:.16s;background:var(--paper);}
+.copybtn:hover{border-color:var(--navy);color:var(--navy)}
+.copybtn.done{border-color:var(--leaf);color:#155238;background:var(--leaf2)}
+/* mock "legacy site" preview showing the widget bolted on */ @media(max-width:900px){.embed{grid-template-columns:1fr}}
+@media(max-width:900px){.embed-r{border-left:0;border-top:1px solid var(--line)}}
+/* ===== END NINA ===== */
+/* ===== NINA TOOLS v2 ===== */
+/* ---------- P. BRANDED PROPOSAL DOCUMENT (modal) ---------- */ .pdfmask{position:fixed;inset:0;z-index:120;background:rgba(6,16,42,.62); display:none;overflow-y:auto;padding:32px 16px;}
+.pdfmask.open{display:block}
+.pdfdoc{max-width:760px;margin:0 auto;background:#fff;box-shadow:0 30px 80px -30px rgba(0,0,0,.5);}
+.pdfbar{display:flex;gap:10px;align-items:center;padding:12px 20px; background:var(--navy-d);color:#fff;position:sticky;top:0;z-index:2;}
+.pdfbar .pb-t{font-size:12.5px;color:#B9C7DE;margin-right:auto}
+.pdfbar button{border:1px solid rgba(255,255,255,.3);color:#fff;padding:7px 14px;font-size:12.5px;}
+.pdfbar button.pri{background:#fff;color:var(--navy);border-color:#fff;font-weight:600}
+.pdfcover{background:var(--navy-d);color:#fff;padding:44px 48px; border-bottom:3px solid var(--navy-m);}
+.pdfcover .pl{font-family:var(--ff-m);font-size:10px;letter-spacing:.22em;text-transform:uppercase; color:#9DB2D8;}
+.pdfcover h3{font-family:var(--ff-d);font-weight:600;font-size:30px;letter-spacing:-.02em; margin:14px 0 10px;line-height:1.15;}
+.pdfcover p{color:#B9C7DE;font-size:13.5px;line-height:1.6}
+.pdfbody{padding:36px 48px 44px}
+.pdffoot{padding:20px 48px 30px;border-top:1px solid var(--line); font-size:11.5px;color:var(--ink3);line-height:1.6;}
+@media(max-width:700px){ .pdfcover,.pdfbody,.pdffoot{padding-left:24px;padding-right:24px} .pdfgrid{grid-template-columns:1fr 1fr} }
+@media print{ body>*{display:none!important} .pdfmask.open{display:block!important;position:static;background:none;padding:0;overflow:visible} .pdfmask.open *{visibility:visible} .pdfbar{display:none!important} .pdfdoc{max-width:none;box-shadow:none} .pdfcover{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
+
+/* ---------- 19. REDUCED MOTION ---------- */ /* ============================================================ NEW COMPONENTS Everything below styles functionality the prototype did not previously have: multimodal upload, direct-replacement comparison, semantic search, ROI lead capture, the branded proposal document, the embed snippet, and the qualification panel inside the assistant. ============================================================ */ /* ---------- U. UPLOAD DROPZONE ---------- */ .drop{border:1px dashed var(--line2);background:var(--paper2); padding:22px;text-align:center;cursor:pointer;transition:.16s; display:block;}
+.drop:hover,.drop.over{border-color:var(--navy);background:var(--navy-t)}
+.drop input[type=file]{display:none}
+.drop .di{font-size:22px;color:var(--navy);display:block;margin-bottom:8px}
+.drop .dt{display:block;font-size:13.5px;font-weight:500;color:var(--ink)}
+.drop .dh{display:block;font-size:12px;color:var(--ink3);margin-top:5px;max-width:42ch;margin-left:auto;margin-right:auto}
+.drop.done{border-style:solid;border-color:var(--leaf);background:var(--leaf2)}
+.drop.done .di,.drop.done .dt{color:#155238}
+/* ---------- C. ROI CALCULATOR — mode switch + lead capture ---------- */ .modesw{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);margin-bottom:18px}
+.modesw button{padding:10px 8px;font-size:12.5px;font-weight:500;color:var(--ink2);transition:.16s}
+.modesw button.on{background:var(--navy);color:#fff}
+.slabel{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.slabel .sv{font-family:var(--ff-m);font-size:13px;color:var(--navy);font-weight:500}
+.leadhook{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);position:relative;z-index:2}
+.leadhook .lh-l{font-family:var(--ff-m);font-size:10px;letter-spacing:.18em;text-transform:uppercase; color:#8E9EBC;display:block;margin-bottom:10px;}
+.leadhook-row{display:flex;gap:0;flex-wrap:wrap}
+.leadhook input{flex:1;min-width:180px;border:1px solid rgba(255,255,255,.24)!important; background:rgba(255,255,255,.06)!important;color:#fff!important; padding:13px 14px;font-size:13.5px;}
+.leadhook input::placeholder{color:#7E8FAE}
+.leadhook input:focus{border-color:#fff!important;box-shadow:none!important;background:rgba(255,255,255,.1)!important}
+/* scoped to the capture row - a bare `.leadhook button` would also repaint the secondary buttons sitting below it */ .leadhook-row button{background:#fff;color:var(--navy);border:1px solid #fff;padding:13px 20px; font-size:13px;font-weight:600;transition:.16s;white-space:nowrap;}
+.leadhook-row button:hover{background:var(--navy-t);border-color:var(--navy-t)}
+.leadhook .btn--ghost:hover{background:rgba(255,255,255,.1);border-color:#fff;color:#fff}
+.leadhook .lh-note{font-size:11.5px;color:#8E9EBC;margin-top:10px;line-height:1.5}
+.leadhook .lh-ok{display:none;font-size:13.5px;color:#fff;line-height:1.6}
+.leadhook.sent .leadhook-row,.leadhook.sent .lh-note{display:none}
+.leadhook.sent .lh-ok{display:block}
+/* ===== END NINA TOOLS ===== */
+/* ===== SPECTRUM THEME v1 ===== */
+/* ============================================================
+   FULL-SPECTRUM THEME
+   Palette maps to the actual product range: warm amber (far-infrared
+   heat, 2200K) through gold and violet to cool daylight blue (6500K)
+   and renewable green. Colour is used on accents, rules, icons and
+   glows only - body copy stays high-contrast dark on light.
+   ============================================================ */
+:root{
+  --sp-amber:#E08A0B; --sp-amber-t:#FDF0D8;
+  --sp-flame:#DE5A28; --sp-flame-t:#FCE8DE;
+  --sp-rose:#D13A72;  --sp-rose-t:#FCE4EE;
+  --sp-violet:#6D34D6;--sp-violet-t:#EFE8FD;
+  --sp-blue:#2258DC;  --sp-blue-t:#E4ECFD;
+  --sp-sky:#0C8FCE;   --sp-sky-t:#DFF1FB;
+  --sp-cyan:#0798B0;  --sp-cyan-t:#DDF3F7;
+  --sp-leaf:#0C9A6E;  --sp-leaf-t:#DEF5EC;
+  --sp-gold:#B8860B;  --sp-gold-t:#FAF0D5;
+  --spectrum:linear-gradient(90deg,#E08A0B,#DE5A28 16%,#D13A72 33%,#6D34D6 51%,#2258DC 68%,#0798B0 85%,#0C9A6E);
+  --spectrum-d:linear-gradient(100deg,#F2A62B,#F07444 20%,#E4568C 40%,#8B57E8 58%,#4A7BF0 76%,#2FC0D6 92%,#2BC48F);
+}
+
+/* --- the light beam: a spectrum rule across the very top of every page --- */
+body::before{
+  content:'';position:fixed;top:0;left:0;right:0;height:4px;z-index:200;
+  background:var(--spectrum);background-size:220% 100%;
+  animation:beamdrift 22s linear infinite;
+}
+@keyframes beamdrift{from{background-position:0 0}to{background-position:220% 0}}
+
+/* --- gradient headline word --- */
+.gtext{
+  background:linear-gradient(96deg,#E08A0B,#DE5A28 20%,#D13A72 40%,#6D34D6 60%,#2258DC 80%,#0798B0);
+  -webkit-background-clip:text;background-clip:text;
+  color:#2258DC;-webkit-text-fill-color:transparent;
+}
+
+/* --- every section kicker gets a small spectrum dash --- */
+.kick{display:inline-flex;align-items:center;gap:10px;color:var(--ink2)}
+.kick::before{content:'';width:26px;height:3px;border-radius:2px;background:var(--spectrum);flex:none}
+.sec--navy .kick,.foot .kick{color:#A9BCD8}
+
+/* --- primary CTA becomes a warm-to-cool light gradient --- */
+.btn--glow{
+  background:linear-gradient(96deg,#E08A0B,#DE5A28 24%,#D13A72 46%,#6D34D6 68%,#2258DC);
+  background-size:180% 100%;color:#fff;border:0;
+  box-shadow:0 6px 18px -7px rgba(109,52,214,.55);
+}
+.btn--glow:hover{background-position:100% 0;filter:none;transform:translateY(-1px);box-shadow:0 12px 28px -9px rgba(109,52,214,.6)}
+.btn--ink:hover{box-shadow:0 10px 24px -10px rgba(34,88,220,.6)}
+.btn--ghost:hover{border-color:var(--sp-blue);color:var(--sp-blue)}
+
+/* --- hero: colour blooms instead of a plain white glow --- */
+.hero::before{
+  background:
+    radial-gradient(closest-side,rgba(255,255,255,.92),rgba(255,255,255,0) 76%),
+    radial-gradient(36% 44% at 20% 32%,rgba(224,138,11,.38),transparent 70%),
+    radial-gradient(34% 42% at 80% 28%,rgba(34,88,220,.34),transparent 70%),
+    radial-gradient(38% 40% at 50% 74%,rgba(12,154,110,.26),transparent 72%),
+    radial-gradient(28% 36% at 64% 16%,rgba(109,52,214,.26),transparent 70%),
+    radial-gradient(26% 34% at 34% 66%,rgba(209,58,114,.20),transparent 70%);
+}
+.hero::after{background:linear-gradient(180deg,rgba(240,243,248,.12) 0%,rgba(240,243,248,.70) 64%,var(--paper) 100%)}
+.hero-pill{border-color:transparent;box-shadow:0 0 0 1px rgba(34,88,220,.16),var(--shadow)}
+.hero-pill b{background:var(--spectrum);color:#fff}
+
+/* --- product cards: one hue per product line --- */
+.divcard{border-top:0;border-radius:14px;position:relative;overflow:hidden;--c:var(--sp-blue);--ct:var(--sp-blue-t)}
+.divcard::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--c)}
+.divcard::after{content:'';position:absolute;right:-40px;bottom:-60px;width:170px;height:170px;border-radius:50%;background:var(--c);opacity:0;filter:blur(40px);transition:.3s;pointer-events:none}
+.divcard:hover::after{opacity:.22}
+.divcard:hover{box-shadow:0 2px 6px rgba(14,23,35,.05),0 24px 46px -22px var(--c)}
+.divcard .ic{background:var(--ct);color:var(--c)}
+.divcard .sub{color:var(--c)}
+.divcard>*{position:relative;z-index:1}
+.divcard:nth-child(1){--c:var(--sp-gold);--ct:var(--sp-gold-t)}
+.divcard:nth-child(2){--c:var(--sp-violet);--ct:var(--sp-violet-t)}
+.divcard:nth-child(3){--c:var(--sp-amber);--ct:var(--sp-amber-t)}
+.divcard:nth-child(4){--c:var(--sp-leaf);--ct:var(--sp-leaf-t)}
+.divcard:nth-child(5){--c:var(--sp-cyan);--ct:var(--sp-cyan-t)}
+.divcard:nth-child(6){--c:var(--sp-blue);--ct:var(--sp-blue-t)}
+.divcard:nth-child(7){--c:var(--sp-sky);--ct:var(--sp-sky-t)}
+.divcard:nth-child(8){--c:var(--sp-flame);--ct:var(--sp-flame-t)}
+
+/* --- the five-step chain reads left-to-right along the spectrum --- */
+.chain .c{border-top:3px solid var(--c,var(--sp-blue));overflow:hidden}
+.chain .c .num{color:var(--c,var(--sp-blue));font-weight:500}
+.chain .c:nth-child(1){--c:var(--sp-amber)}
+.chain .c:nth-child(2){--c:var(--sp-flame)}
+.chain .c:nth-child(3){--c:var(--sp-rose)}
+.chain .c:nth-child(4){--c:var(--sp-violet)}
+.chain .c:nth-child(5){--c:var(--sp-leaf)}
+
+/* --- KPI row --- */
+.kpi .c{border-bottom:3px solid var(--c,var(--sp-blue))}
+.kpi .c .v{color:var(--c,var(--sp-blue))}
+.kpi .c:nth-child(1){--c:var(--sp-amber)}
+.kpi .c:nth-child(2){--c:var(--sp-flame)}
+.kpi .c:nth-child(3){--c:var(--sp-violet)}
+.kpi .c:nth-child(4){--c:var(--sp-blue)}
+.kpi .c:nth-child(5){--c:var(--sp-leaf)}
+
+/* --- funnel, if present --- */
+.fst{border-top:3px solid var(--c,var(--sp-blue))}
+.fst:nth-child(1){--c:var(--sp-amber)}
+.fst:nth-child(2){--c:var(--sp-flame)}
+.fst:nth-child(3){--c:var(--sp-rose)}
+.fst:nth-child(4){--c:var(--sp-violet)}
+.fst:nth-child(5){--c:var(--sp-leaf)}
+.fst:last-child{background:var(--sp-leaf-t)}
+
+/* --- accreditation dots cycle through the spectrum --- */
+.cert i{background:var(--c,var(--sp-leaf))}
+.cert:nth-child(1){--c:var(--sp-amber)}
+.cert:nth-child(2){--c:var(--sp-flame)}
+.cert:nth-child(3){--c:var(--sp-rose)}
+.cert:nth-child(4){--c:var(--sp-violet)}
+.cert:nth-child(5){--c:var(--sp-blue)}
+.cert:nth-child(6){--c:var(--sp-cyan)}
+.cert:nth-child(7){--c:var(--sp-leaf)}
+
+/* --- framed panels get a spectrum edge --- */
+.frame,.spec-box,.calc{position:relative}
+.frame::before,.spec-box::before,.calc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--spectrum);z-index:4}
+
+/* --- dark panels: night sky with coloured light spill --- */
+.sec--navy{
+  background:
+    radial-gradient(44% 58% at 10% 16%,rgba(224,138,11,.22),transparent 70%),
+    radial-gradient(42% 56% at 90% 20%,rgba(109,52,214,.30),transparent 70%),
+    radial-gradient(50% 58% at 48% 98%,rgba(7,152,176,.22),transparent 72%),
+    linear-gradient(150deg,#151F38,#0A1120);
+}
+.calc-r{
+  background:
+    radial-gradient(52% 62% at 88% 8%,rgba(224,138,11,.24),transparent 70%),
+    radial-gradient(56% 66% at 8% 92%,rgba(109,52,214,.30),transparent 72%),
+    linear-gradient(155deg,#16233F,#0B1324);
+}
+.calc-r::before{background:radial-gradient(closest-side,rgba(96,133,235,.30),transparent)}
+
+/* --- misc accents --- */
+.divcard,.card,.chain .c,.kpi .c{transition:transform .18s,box-shadow .18s}
+.card:hover{box-shadow:0 2px 6px rgba(14,23,35,.05),0 20px 40px -22px rgba(34,88,220,.45)}
+.hit .h.best{border-color:var(--sp-violet);background:var(--sp-violet-t)}
+.hit .h .a{color:var(--sp-violet)}
+.caret{background:var(--sp-blue)}
+.bdg.ok{background:var(--sp-leaf-t);border-color:#B6E3D0;color:#0A6B4C}
+.navl a:hover{background:var(--sp-blue-t);color:var(--sp-blue)}
+.foot{border-top:4px solid transparent;border-image:var(--spectrum) 1;
+      background:radial-gradient(60% 100% at 50% 0%,rgba(34,88,220,.16),transparent 70%),#0B1526}
+.foot a:hover{color:#fff}
+
+/* --- reduced motion --- */
+@media(prefers-reduced-motion:reduce){
+  body::before{animation:none}
+  .divcard:hover,.card:hover{transform:none}
+}
+
+/* --- fixes: kicker dash must be a sized box, not an inline sliver --- */
+.head .kick,.head.center .kick{display:inline-flex;align-items:center;gap:10px}
+.kick::before{display:block}
+.head.center .kick{justify-content:center}
+
+/* --- gradient headline variant for dark panels --- */
+.gtext-d{
+  background:var(--spectrum-d);
+  -webkit-background-clip:text;background-clip:text;
+  color:#8FB4FF;-webkit-text-fill-color:transparent;
+}
+/* ===== DESIGN SYSTEM NORMALISE v1 ===== */
+/* ============================================================
+   Shared primitives. Each page had drifted to its own values for
+   these (different container width, button size, logo padding,
+   footer), which made the layout jump on every navigation.
+   One definition, declared late, applied everywhere.
+   ============================================================ */
+
+/* container - was 1180px on three pages and 1100px on two, so the
+   whole page slid sideways when you opened the quote page */
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+body{-webkit-font-smoothing:antialiased}
+
+/* buttons */
+.btn{padding:12px 22px;font-size:14.5px;transition:.2s;cursor:pointer;text-decoration:none}
+.btn--sm{padding:9px 15px;font-size:13px}
+.btn--ink:hover{background:#000;transform:translateY(-1px)}
+
+/* brand lock-up */
+.brand{padding-right:8px;flex:none}
+.mk{width:24px;height:24px;flex-shrink:0;display:block}
+
+/* shared type */
+.kick{font-size:11px;letter-spacing:.16em}
+.small{font-size:13.8px;line-height:1.55}
+.lead{line-height:1.6;max-width:60ch}
+.d4{font-size:16.5px;line-height:1.3;letter-spacing:-.01em}
+
+/* shared components */
+.card{padding:20px}
+.badges{display:flex;gap:7px;flex-wrap:wrap}
+.bdg{font-size:10px;letter-spacing:.1em}
+.chatbtn{width:56px;height:56px}
+
+/* footer - identical on every page */
+.foot{
+  color:#9FB0C9;font-size:15px;text-align:left;
+  padding:clamp(40px,5vh,64px) 0 30px;
+}
+.foot a{color:#9FB0C9;text-decoration:none;transition:.16s}
+.foot a:hover{color:#fff}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:22px;font-size:13px}
+.fgrid h2{font-family:var(--ff-m);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#6E82A0;margin-bottom:11px}
+.fgrid ul{list-style:none;display:flex;flex-direction:column;gap:7px;padding:0;margin:0}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr 1fr;gap:26px}}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+
+/* ===== NAV NORMALISE v1 ===== */
+/* ============================================================
+   NAVIGATION - single source of truth.
+   Every page previously carried its own slightly different copy of
+   these rules, which is why the pill changed height and items wrapped
+   on some pages. These are declared last so they win everywhere.
+   ============================================================ */
+.nav{
+  position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:80;
+  display:flex;align-items:center;flex-wrap:nowrap;gap:6px;
+  padding:6px 6px 6px 14px;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(16px) saturate(1.3);
+  border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);
+  max-width:calc(100vw - 24px);
+}
+.nav .brand{flex:none}
+.navl{display:flex;gap:1px;align-items:center;flex-wrap:nowrap}
+.navl a{
+  font-size:12.5px;color:var(--ink2);text-decoration:none;
+  padding:7px 10px;border-radius:999px;transition:.16s;
+  white-space:nowrap;line-height:1;flex:none;
+}
+.navl a:hover{background:var(--sp-blue-t);color:var(--sp-blue)}
+.navl a.on{background:var(--ink);color:var(--paper2)}
+.navl a.on:hover{background:var(--ink);color:var(--paper2)}
+.nav .btn--sm{flex:none;white-space:nowrap;line-height:1}
+/* on the quote page the CTA itself is the current page */
+.nav .btn--ink.on{box-shadow:0 0 0 2px var(--paper2),0 0 0 4px var(--sp-blue)}
+
+/* graceful degradation instead of the links vanishing at 1080px */
+@media(max-width:1180px){
+  .navl a{font-size:12px;padding:7px 8px}
+  .nav{padding-left:12px}
+}
+@media(max-width:1000px){
+  .navl{display:flex}
+  .navl a{font-size:11.5px;padding:6px 7px}
+  .wordmark .w2{display:none}
+}
+@media(max-width:820px){
+  .navl{display:none}
+}
+
+/* ---- anchor offset: stop the fixed nav covering section headings ---- */
+:target{scroll-margin-top:96px}
+section[id],header[id],div[id],a[id]{scroll-margin-top:96px}
+
+/* ===== A11Y LAYER v1 ===== */
+/* ============================================================
+   ACCESSIBILITY LAYER
+   The accessibility page describes what Bri-Tek's site should do.
+   This makes the prototype itself actually do it, so the claim can
+   be demonstrated rather than only asserted.
+   ============================================================ */
+
+/* visually hidden, still read by screen readers */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* skip straight to content - first thing a keyboard user reaches */
+.skip{position:fixed;left:8px;top:-80px;z-index:300;background:var(--ink);color:#fff;
+  padding:12px 20px;border-radius:10px;font-weight:600;font-size:14.5px;
+  text-decoration:none;transition:top .18s}
+.skip:focus{top:8px;outline:3px solid #FFE000;outline-offset:2px}
+
+/* a visible focus ring on everything focusable */
+:focus-visible{outline:3px solid var(--sp-blue);outline-offset:3px;border-radius:6px}
+.nav :focus-visible,.foot :focus-visible{outline-color:#7FA8FF}
+
+/* ---------- access settings button + panel ---------- */
+.axBtn{position:fixed;left:20px;bottom:20px;z-index:95;display:flex;align-items:center;gap:9px;
+  padding:11px 16px 11px 13px;border-radius:999px;background:var(--ink);color:#fff;
+  font-size:13.5px;font-weight:600;box-shadow:var(--shadow-l);border:2px solid transparent}
+.axBtn:hover{background:#000}
+.axBtn .ax-i{font-size:16px;line-height:1}
+.axPanel{position:fixed;left:20px;bottom:78px;z-index:96;width:288px;background:var(--paper2);
+  border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--shadow-l);
+  padding:18px;display:none}
+.axPanel.open{display:block}
+.axPanel h2{font-family:var(--ff-d);font-weight:700;font-size:16px;letter-spacing:-.01em}
+.axPanel .axNote{font-size:12px;color:var(--ink2);margin:4px 0 12px;line-height:1.5}
+.axRow{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 0;border-top:1px solid var(--line);font-size:13.5px}
+.axRow:first-of-type{border-top:0}
+.axRow button{width:40px;height:23px;border-radius:999px;background:#CBD5E4;position:relative;
+  transition:.18s;flex-shrink:0;border:0;cursor:pointer}
+.axRow button::after{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;
+  border-radius:50%;background:#fff;transition:.18s}
+.axRow button[aria-pressed="true"]{background:var(--sp-blue)}
+.axRow button[aria-pressed="true"]::after{transform:translateX(17px)}
+.axPanel .axLink{display:block;margin-top:13px;font-size:12.5px;color:var(--sp-blue);text-align:center}
+.axPanel .axReset{width:100%;margin-top:10px;justify-content:center}
+
+/* ---------- setting: larger text (the site is px-based, so scale explicitly) ---------- */
+html.ax-big body{font-size:18.5px}
+html.ax-big .lead{font-size:19.5px}
+html.ax-big .small{font-size:16px}
+html.ax-big .d4{font-size:19px}
+html.ax-big .d3{font-size:21px}
+html.ax-big .kick{font-size:13px}
+html.ax-big .btn{font-size:16.5px}
+html.ax-big .btn--sm{font-size:15px}
+html.ax-big .navl a{font-size:14.5px}
+html.ax-big .bdg,html.ax-big .mono{font-size:12.5px}
+html.ax-big .fgrid{font-size:15px}
+html.ax-big .axPanel,html.ax-big .axBtn{font-size:15px}
+
+/* ---------- setting: readable spacing (dyslexia-friendly) ---------- */
+html.ax-rd,html.ax-rd *{font-family:Verdana,Tahoma,sans-serif!important;
+  letter-spacing:.04em;word-spacing:.14em;line-height:1.85!important}
+html.ax-rd .d1,html.ax-rd .d2{line-height:1.3!important}
+
+/* ---------- setting: strong focus outlines ---------- */
+html.ax-fc :focus-visible{outline:4px solid #FF8A00;outline-offset:4px}
+html.ax-fc a,html.ax-fc button,html.ax-fc input,html.ax-fc select,html.ax-fc textarea,
+html.ax-fc [tabindex]{outline:2px solid rgba(255,138,0,.5);outline-offset:2px}
+
+/* ---------- setting: high contrast, applied to the whole site ---------- */
+html.ax-hc body{background:#000;color:#fff}
+html.ax-hc body::before{background:#FFE000}
+html.ax-hc .sec,html.ax-hc .sec--paper2,html.ax-hc .sec--paper3,html.ax-hc .sec--navy,
+html.ax-hc .hero,html.ax-hc .pageHero,html.ax-hc .foot{background:#000;color:#fff}
+html.ax-hc .hero::before,html.ax-hc .hero::after,html.ax-hc .calc-r::before{display:none}
+html.ax-hc .d1,html.ax-hc .d2,html.ax-hc .d3,html.ax-hc .d4,html.ax-hc h1,html.ax-hc h2,
+html.ax-hc h3,html.ax-hc h4,html.ax-hc h5{color:#FFE000}
+html.ax-hc p,html.ax-hc li,html.ax-hc td,html.ax-hc .lead,html.ax-hc .small,
+html.ax-hc .kick,html.ax-hc label,html.ax-hc span{color:#fff}
+html.ax-hc .gtext,html.ax-hc .gtext-d{background:none;-webkit-text-fill-color:#FFE000;color:#FFE000}
+html.ax-hc .card,html.ax-hc .divcard,html.ax-hc .pcard,html.ax-hc .frame,html.ax-hc .chan,
+html.ax-hc .spec-box,html.ax-hc .calc,html.ax-hc .cert,html.ax-hc .hero-pill,
+html.ax-hc .ally .c,html.ax-hc .vidbox,html.ax-hc .axPanel{
+  background:#000;border:2px solid #FFE000;box-shadow:none;color:#fff}
+html.ax-hc .divcard::before,html.ax-hc .frame::before,html.ax-hc .spec-box::before,
+html.ax-hc .calc::before{background:#FFE000}
+html.ax-hc .kick::before{background:#FFE000}
+html.ax-hc .nav{background:#000;border:2px solid #FFE000}
+html.ax-hc .navl a{color:#fff}
+html.ax-hc .navl a.on,html.ax-hc .btn--ink,html.ax-hc .btn--glow,html.ax-hc .axBtn,
+html.ax-hc .axRow button[aria-pressed="true"]{background:#FFE000;color:#000;border-color:#FFE000}
+html.ax-hc .btn--ghost{background:#000;color:#fff;border:2px solid #FFE000}
+html.ax-hc .calc-r,html.ax-hc .altbox,html.ax-hc .a11y-ctl,html.ax-hc .note{
+  background:#000;border:2px solid #FFE000;color:#fff}
+html.ax-hc input,html.ax-hc select,html.ax-hc textarea{
+  background:#000;color:#fff;border:2px solid #FFE000}
+html.ax-hc a{color:#FFE000}
+html.ax-hc .foot,html.ax-hc .foot a{color:#fff}
+html.ax-hc .foot a{color:#FFE000}
+html.ax-hc .scene,html.ax-hc .vidstage{border:2px solid #FFE000}
+html.ax-hc .pcard .ph{filter:grayscale(1) contrast(1.4)}
+
+@media(max-width:820px){
+  .axBtn{left:12px;bottom:12px;padding:10px 13px}
+  .axPanel{left:12px;bottom:66px;width:calc(100vw - 24px);max-width:300px}
+}
+
+/* high-contrast: small chips and category labels must not inherit brand tints */
+html.ax-hc .bdg,html.ax-hc .cert,html.ax-hc .tag,html.ax-hc .chan-r .tag{
+  background:#000;color:#FFE000;border:2px solid #FFE000}
+html.ax-hc .bdg.ok{background:#000;color:#FFE000;border-color:#FFE000}
+html.ax-hc .pcard .cat,html.ax-hc .divcard .sub,html.ax-hc .kick,
+html.ax-hc .fst .t,html.ax-hc .chain .c .num,html.ax-hc .sub-l,
+html.ax-hc .trs b,html.ax-hc .small,html.ax-hc .lbl{color:#FFE000}
+html.ax-hc .cert i{background:#FFE000}
+html.ax-hc .hit .h,html.ax-hc .hit .h.best{background:#000;border:2px solid #FFE000}
+html.ax-hc .srbox,html.ax-hc .a11y-view{background:#000;color:#fff;border:2px solid #FFE000}
+html.ax-hc .tg{background:#555}
+html.ax-hc .tg.on{background:#FFE000}
+html.ax-hc .pool,html.ax-hc .cone{opacity:.5}
+
+/* ---- high contrast: merged spec-replacement + assistant-embed sections ---- */
+html.ax-hc .xref,html.ax-hc .confbar,html.ax-hc .embed-l,html.ax-hc .embed-r,
+html.ax-hc .xref table,html.ax-hc .xref th,html.ax-hc .xref td{
+  background:#000;color:#fff;border-color:#FFE000}
+html.ax-hc .xref thead th{background:#000;color:#FFE000;border-bottom:2px solid #FFE000}
+html.ax-hc .xref thead th.ours{background:#FFE000;color:#000}
+html.ax-hc .xref td.ours{background:#000;color:#fff;border-left:2px solid #FFE000}
+html.ax-hc .xref tbody th{color:#FFE000}
+html.ax-hc .mtag,html.ax-hc .mtag.eq,html.ax-hc .mtag.up,html.ax-hc .mtag.ck{
+  background:#000;color:#FFE000;border:2px solid #FFE000}
+html.ax-hc .confbar{background:#000}
+html.ax-hc .confbar i,html.ax-hc .confbar span{background:#FFE000}
+html.ax-hc .copybtn{background:#FFE000;color:#000;border:2px solid #FFE000}
+html.ax-hc .snippet,html.ax-hc .snippet *{color:#fff}
+html.ax-hc .snippet .tag,html.ax-hc .snippet .att{color:#FFE000}
+html.ax-hc .snippet .str{color:#8FE3BE}
+html.ax-hc .jlist,html.ax-hc .jlist li,html.ax-hc .embed-r p,
+html.ax-hc .embed-r li,html.ax-hc .embed-l p{color:#fff}
+html.ax-hc .lh,html.ax-hc .lp{color:#FFE000}
+
+/* ---- high contrast must also beat inline style="color:..." attributes ---- */
+html.ax-hc [style*="color"]{color:#fff!important}
+html.ax-hc h1[style*="color"],html.ax-hc h2[style*="color"],html.ax-hc h3[style*="color"],
+html.ax-hc h4[style*="color"],html.ax-hc .d1[style*="color"],html.ax-hc .d2[style*="color"],
+html.ax-hc .d3[style*="color"],html.ax-hc .d4[style*="color"],
+html.ax-hc .kick[style*="color"],html.ax-hc #xrefOurs{color:#FFE000!important}
+html.ax-hc .foot [style*="color"]{color:#fff!important}
+
+
+/* ---- out-of-hours enquiry panel (replaces the old-site mock) ---- */
+.cv{border:1px solid var(--line);border-radius:var(--r);background:var(--paper2);
+  overflow:hidden;box-shadow:var(--shadow)}
+.cv-head{display:flex;align-items:center;gap:9px;padding:11px 15px;
+  background:linear-gradient(120deg,#16243F,#0B1526);color:#fff}
+.cv-head i{width:8px;height:8px;border-radius:50%;background:#2BC48F;flex:none;
+  box-shadow:0 0 0 3px rgba(43,196,143,.25)}
+.cv-head span{font-family:var(--ff-d);font-weight:700;font-size:13.5px;letter-spacing:-.01em}
+.cv-head b{margin-left:auto;font-family:var(--ff-m);font-size:9px;letter-spacing:.14em;
+  text-transform:uppercase;color:#8FE3BE;font-weight:500}
+.cv-body{padding:15px;display:flex;flex-direction:column;gap:9px;background:var(--paper)}
+.cv-t{font-family:var(--ff-m);font-size:9px;letter-spacing:.14em;color:var(--ink3);
+  text-align:center;margin:2px 0}
+.cv-m{font-size:13.2px;line-height:1.55;padding:11px 14px;border-radius:14px;max-width:88%}
+.cv-you{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:5px}
+.cv-bot{align-self:flex-start;background:var(--paper2);border:1px solid var(--line);
+  border-bottom-left-radius:5px}
+.cv-bot b{color:var(--sp-blue)}
+.cv-fig{display:flex;gap:0;padding:0;max-width:100%;align-self:stretch;
+  border:1px solid var(--line);background:var(--paper2)}
+.cv-fig span{flex:1;padding:11px 8px;text-align:center;font-size:10.5px;color:var(--ink2);
+  font-family:var(--ff-m);letter-spacing:.06em;border-left:1px solid var(--line);line-height:1.45}
+.cv-fig span:first-child{border-left:0}
+.cv-fig b{display:block;font-family:var(--ff-d);font-size:19px;letter-spacing:-.02em;
+  color:var(--ink);margin-bottom:3px}
+.cv-fig span:nth-child(1) b{color:var(--sp-leaf)}
+.cv-fig span:nth-child(2) b{color:var(--sp-blue)}
+.cv-fig span:nth-child(3) b{color:var(--sp-violet)}
+.cv-out{display:flex;gap:11px;align-items:flex-start;padding:14px 15px;
+  border-top:1px solid var(--line);background:var(--sp-leaf-t)}
+.cv-tick{width:21px;height:21px;border-radius:50%;background:var(--sp-leaf);color:#fff;
+  display:grid;place-items:center;font-size:12px;flex:none;margin-top:1px}
+.cv-out b{display:block;font-family:var(--ff-d);font-size:13.5px;margin-bottom:3px}
+.cv-out span{font-size:12.3px;color:var(--ink2);line-height:1.5}
+.cv-note{margin-top:12px;font-size:12px;color:var(--ink3);line-height:1.55}
+@media(max-width:620px){.cv-fig{flex-direction:column}.cv-fig span{border-left:0;border-top:1px solid var(--line)}.cv-fig span:first-child{border-top:0}}
+
+/* high contrast */
+html.ax-hc .cv,html.ax-hc .cv-body,html.ax-hc .cv-bot,html.ax-hc .cv-fig,
+html.ax-hc .cv-out,html.ax-hc .cv-head{background:#000;color:#fff;border-color:#FFE000}
+html.ax-hc .cv-you{background:#FFE000;color:#000}
+html.ax-hc .cv-bot b,html.ax-hc .cv-fig b,html.ax-hc .cv-out b,
+html.ax-hc .cv-head span{color:#FFE000}
+html.ax-hc .cv-fig span,html.ax-hc .cv-out span,html.ax-hc .cv-note,
+html.ax-hc .cv-t{color:#fff}
+html.ax-hc .cv-tick{background:#FFE000;color:#000}
+/* ===== END SPECTRUM ===== */
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main" class="nav">
+<a class="brand" href="index.html"><svg aria-hidden="true" class="mk" viewbox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><defs><lineargradient id="btg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6E82E8"></stop><stop offset=".48" stop-color="#2E40A8"></stop><stop offset="1" stop-color="#101B52"></stop></lineargradient></defs><path d="M22 1.5 42.5 22 22 42.5 1.5 22Z" fill="url(#btg)" stroke="none"></path><path d="M22 10.5c3.9 5.2 6.6 8.8 6.6 12.8a6.6 6.6 0 0 1-13.2 0c0-4 2.7-7.6 6.6-12.8Z" fill="#fff"></path><path d="M22 16.8c2 2.7 3.3 4.6 3.3 6.6a3.3 3.3 0 0 1-6.6 0c0-2 1.3-3.9 3.3-6.6Z" fill="#7E93F0"></path></svg><span class="wordmark"><span class="w1">BRI-TEK</span><span class="w2">TECHNOLOGIES</span></span></a>
+<div class="navl">
+<a aria-current="page" class="on" data-spy="top" href="index.html">Home</a>
+<a data-spy="range" href="products.html">Product ranges</a>
+<a data-spy="visualise" href="index.html#visualise">Visualiser</a>
+<a data-spy="calculator" href="index.html#calculator">Savings</a>
+<a data-spy="access" href="accessibility.html">Accessibility</a>
+</div>
+<a class="btn btn--ink btn--sm" href="quote.html">Request a quote</a>
+</nav>
+<main id="main">
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+<div class="wrap center">
+<div class="hero-pill"><b>Prototype</b> Group 10 team · UoB × Gradcore</div>
+<h1 class="d1">Lighting, solar and heat &mdash;<br><span class="gtext">surveyed, supplied, installed, financed.</span></h1>
+<p class="lead" style="margin-top:20px;margin-left:auto;margin-right:auto">
+      Eight product lines, manufactured and stocked in Bolton since 2010 &mdash; ATEX-rated highbays, street
+      lighting, solar PV, battery storage, EV charging and far-infrared heating. See what it saves on your
+      building before you speak to anyone.
+    </p>
+<div class="hero-cta">
+<a class="btn btn--ink" href="index.html#specifier">Ask the AI specifier</a>
+<a class="btn btn--ghost" href="index.html#calculator">Work out my saving</a>
+</div>
+<p class="hero-note">Manufactured and stocked in Bolton since 2010 · Audit · Design · Supply · Install · Finance</p>
+</div>
+</header>
+<!-- ================= CERTS ================= -->
+<section class="sec--tight">
+<div class="wrap">
+<div class="certs">
+<span class="cert"><i></i> ISO 9001 · Quality</span>
+<span class="cert"><i></i> ISO 14001 · Environmental</span>
+<span class="cert"><i></i> OHSAS 18001 · Health &amp; Safety</span>
+<span class="cert"><i></i> MCS accredited</span>
+<span class="cert"><i></i> HIES insured</span>
+<span class="cert"><i></i> MSDUK innovation award · emergency lighting</span>
+</div>
+</div>
+</section>
+<!-- ================= CLIENT WORDMARKS ================= -->
+<section class="sec--tight sec--paper2">
+<div class="wrap">
+<p class="kick center" style="display:block;margin-bottom:16px">Trusted by teams at</p>
+<div class="badges2">
+<span class="wbdg">Shell</span><span class="wbdg">BP</span><span class="wbdg">NHS Blackpool Teaching Hospitals</span>
+<span class="wbdg">Starbucks</span><span class="wbdg">Subway</span><span class="wbdg">EDF</span>
+<span class="wbdg">London Underground</span><span class="wbdg">London City Airport</span><span class="wbdg">London Luton Airport</span>
+<span class="wbdg">Bolton Council</span><span class="wbdg">Esso</span><span class="wbdg">Texaco</span>
+<span class="wbdg">Dunelm</span><span class="wbdg">McVitie’s</span>
+</div>
+<p class="small center" style="margin-top:16px;max-width:640px;margin-left:auto;margin-right:auto">
+      Named wordmarks, not logo graphics — the current site shows this same client list as nine unlabelled icons in a carousel.
+      Naming them in plain text does the credibility job a specifier needs before anything else.
+    </p>
+</div>
+</section>
+<!-- ================= TWO JOURNEYS ================= -->
+<section class="sec sec--paper2">
+<div class="wrap">
+<div class="head center" style="margin-left:auto;margin-right:auto">
+<span class="kick">Two people arrive on this site</span>
+<h2 class="d2">One already knows the spec.<br/>One is still designing the space.</h2>
+<p class="lead" style="margin-left:auto;margin-right:auto">Bri-Tek's stakeholder Q&amp;A described both journeys. The site is built so neither has to use the other's route.</p>
+</div>
+<div class="grid g2">
+<div class="card">
+<span class="kick">Route one</span>
+<h3 class="d3" style="margin:10px 0 8px">“I need an alternative to this product code.”</h3>
+<p class="small">An existing client, contractor or buyer holding someone else’s specification and looking for an equivalent — often on cost.</p>
+<ul class="jlist">
+<li>→ Search by product code, wattage, output or IP rating</li>
+<li>→ Side-by-side equivalence against the brand they were given</li>
+<li>→ Datasheet and compliance docs on the same page</li>
+<li>→ Add to quote in one click</li>
+</ul>
+</div>
+<div class="card">
+<span class="kick">Route two</span>
+<h3 class="d3" style="margin:10px 0 8px">“I’m starting a new site. What do I need?”</h3>
+<p class="small">An architect, facilities manager or project lead at design stage. They know the building or fleet, not the product code.</p>
+<ul class="jlist">
+<li>→ Start from the space or project, not the catalogue</li>
+<li>→ See the fitting in context before committing (visualiser below)</li>
+<li>→ Get quantity, layout and payback from the AI specifier</li>
+<li>→ Hand the whole thing to Bri-Tek as a brief</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= POSITIONING ================= -->
+<section class="sec sec--navy">
+<div class="wrap">
+<div class="grid g2" style="align-items:center;gap:34px">
+<div>
+<span class="kick" style="color:#8FA1C0">Where the site should stand, versus the market</span>
+<h2 class="d2" style="color:#fff;margin-top:12px">A flexible technical partner —<br/><span class="gtext-d">not just another online catalogue.</span></h2>
+<p style="color:#B7C6DC;margin-top:14px;font-size:15px;line-height:1.65;max-width:56ch">
+          Bri-Tek shouldn’t try to out-scale the biggest lighting sites on product count. The competitive review found the real opening
+          is a simpler, more supportive digital experience for the two visitors this site is built around above.
+        </p>
+<div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+<a class="btn btn--glow" href="quote.html">Request a quote</a>
+<a class="btn btn--ghost" href="quote.html" style="background:transparent;border-color:#24344F;color:#DCE6F5">Speak to a Lighting Specialist</a>
+</div>
+</div>
+<div class="card--flat" style="border-color:#24344F;padding:22px;border-radius:16px">
+<p class="kick" style="color:#8FA1C0">What the competitor review borrows from</p>
+<ul style="list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:11px">
+<li style="color:#DCE6F5;font-size:13.5px"><b style="color:#fff">Ansell Lighting &amp; Ovia</b> — closest direct competitors: clear product categories, sector-based navigation, visible technical support, next-day delivery messaging.</li>
+<li style="color:#DCE6F5;font-size:13.5px"><b style="color:#fff">Tamlite, Whitecroft &amp; Mount Lighting</b> — digital best-practice benchmarks for sector-based navigation, project case studies, premium presentation and bespoke support.</li>
+</ul>
+<p class="small" style="margin-top:14px;color:#8FA1C0">
+          The gap none of them close: serving the “I have a spec” visitor and the “I’m designing a space” visitor equally well, in one site, across all eight ranges rather than lighting alone.
+        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= FULL RANGE ================= -->
+<section class="sec" id="range">
+<div class="wrap">
+<div class="head center">
+<span class="kick">Eight product lines, two specialist sub-brands</span>
+<h2 class="d2">Not just a lighting company.</h2>
+<p class="lead">The current site's four-level mega-menu exists because the real range is this wide. Grouped properly, it becomes a strength instead of a maze.</p>
+</div>
+<div class="grid g4">
+<a class="divcard" href="products.html#lighting-led">
+<div class="ic">💡</div><h3 class="d4">LED Lighting</h3>
+<p class="small" style="margin-top:6px">Commercial, industrial &amp; hazardous-area luminaires. ATEX Zone 1 &amp; 2 rated.</p>
+</a>
+<a class="divcard" href="products.html#street">
+<div class="ic">🛣</div><h3 class="d4">Street Lighting</h3>
+<p class="small" style="margin-top:6px">Citi, Naber, Komet &amp; Lunar series for local authority and highway schemes.</p>
+</a>
+<a class="divcard" href="products.html#solar-lighting">
+<div class="ic">☀</div><h3 class="d4">Solar Lighting</h3>
+<p class="small" style="margin-top:6px">Off-grid solar street &amp; area lighting where mains connection is impractical.</p>
+</a>
+<a class="divcard" href="products.html#solar-panels">
+<div class="ic">🔌</div><h3 class="d4">Solar Panels</h3>
+<p class="small" style="margin-top:6px">Rooftop &amp; ground-mount PV generation, commercial and industrial scale.
+          <span class="sub">Britek Solar</span></p>
+</a>
+<a class="divcard" href="products.html#storage">
+<div class="ic">🔋</div><h3 class="d4">Battery Storage</h3>
+<p class="small" style="margin-top:6px">Grid and behind-the-meter storage paired with solar generation.</p>
+</a>
+<a class="divcard" href="products.html#ev">
+<div class="ic">⚡</div><h3 class="d4">EV Charging</h3>
+<p class="small" style="margin-top:6px">Fleet, workplace and forecourt charge points, single &amp; rapid.</p>
+</a>
+<a class="divcard" href="products.html#wind">
+<div class="ic">🌬</div><h3 class="d4">Wind Turbines</h3>
+<p class="small" style="margin-top:6px">Small &amp; mid-scale turbines for sites with a strong wind resource.</p>
+</a>
+<a class="divcard" href="products.html#infrared">
+<div class="ic">🔥</div><h3 class="d4">Far-Infrared Heating</h3>
+<p class="small" style="margin-top:6px">Radiant panel heating for warehouses, workshops &amp; offices.
+          <span class="sub">Infrared Heating Supplies</span></p>
+</a>
+</div>
+<p class="small center" style="margin-top:22px;max-width:720px;margin-left:auto;margin-right:auto">
+      Solar and infrared already trade under their own names — <b>Britek Solar</b> and <b>Infrared Heating Supplies</b> —
+      but sit buried as sub-items on the current site. Giving each a proper top-level presence, without losing the single Bri-Tek identity,
+      is one of the clearest navigation fixes available.
+    </p>
+<div class="hero-cta" style="margin-top:22px">
+<a class="btn btn--glow" href="products.html">Browse the full catalogue</a>
+<a class="btn btn--ghost" href="quote.html">Ask for a recommendation instead</a>
+</div>
+</div>
+</section>
+<!-- ================= ROOM VISUALISER ================= -->
+<section class="sec" id="visualise">
+<div class="wrap">
+<p class="sr-only" id="vizAlt" role="status">Room preview text equivalent loading.</p>
+<div class="head">
+<span class="kick">The feature asked for by name</span>
+<h2 class="d2">See how the light lands<br/>before anyone quotes it.</h2>
+<p class="lead">Pick the space, pick the fitting, move the colour temperature. The room responds. No login, no callback, no CAD file.</p>
+</div>
+<div class="viz">
+<div class="scene" id="scene">
+<div class="ceil"></div><div class="wall"></div><div class="floor"></div><div class="horizon"></div>
+<div class="props" id="props"></div>
+<div class="rig" id="rig"></div>
+<div class="pools" id="pools"></div>
+<div class="lux">
+<span class="chip"><b id="rLux">320</b> lux avg</span>
+<span class="chip"><b id="rQty">24</b> fittings</span>
+<span class="chip"><b id="rLoad">3.6</b> kW total load</span>
+<span class="chip"><b id="rK">4000</b>K · <span id="rKn">neutral</span></span>
+</div>
+</div>
+<div class="viz-ctl">
+<div>
+<span class="ctl-l">Type of space</span>
+<div class="seg" id="segSpace">
+<button class="on" data-v="warehouse">Warehouse</button>
+<button data-v="office">Office</button>
+<button data-v="forecourt">Forecourt</button>
+<button data-v="retail">Retail</button>
+</div>
+</div>
+<div>
+<span class="ctl-l">Fitting</span>
+<div class="seg" id="segFit" style="grid-template-columns:1fr"></div>
+</div>
+<div>
+<span class="ctl-l">Colour temperature</span>
+<input aria-label="Colour temperature in kelvin" aria-valuetext="4000 kelvin, neutral white" id="kSl" max="6500" min="2700" step="100" type="range" value="4000"/>
+<div class="kstrip"></div>
+<div class="ends"><span>2700K warm</span><span>4000K</span><span>6500K daylight</span></div>
+</div>
+<div>
+<span class="ctl-l">Output</span>
+<input aria-label="Light output percentage" aria-valuetext="100 per cent" id="dSl" max="100" min="40" step="5" type="range" value="100"/>
+<div class="readout"><span>Dimmed level</span><b><span id="rDim">100</span>%</b></div>
+</div>
+<a class="btn btn--glow" href="#calculator" style="justify-content:center">Use this setup →</a>
+<p class="small" style="font-size:12px">Indicative render for guidance. A free site survey confirms lux levels, spacing and emergency requirements.</p>
+</div>
+</div>
+<p class="small" style="margin-top:18px;max-width:760px">
+<b>Why this comes first.</b> A tool that shows how the lights look in a room was the one feature named unprompted in stakeholder Q&amp;A —
+      and it’s a genuine gap in the market: competitors reviewed (Ansell, Ovia, Tamlite, Whitecroft) all have calculators, none has this.
+      It generalises naturally to Britek Solar (roof visualisation) and Infrared Heating Supplies (panel placement) in a later phase.
+    </p>
+</div>
+</section>
+<!-- ================= AI SPECIFIER ================= -->
+<section class="sec sec--paper2" id="specifier">
+  <div class="wrap">
+    <div class="head">
+      <span class="kick">AI, doing something useful &middot; simulated demo</span>
+      <h2 class="d2">Describe the job.<br>Get a specification back.</h2>
+      <p class="lead">Not a chatbot bolted on for the sake of it. This is grounded in the Bri-Tek catalogue and stock file only &mdash;
+        if it can't find a confident answer, it says so and hands off to a person.</p>
+    </div>
+    <div class="spec-box">
+      <div class="spec-in">
+        <span style="color:var(--ink3)">&#9906;</span>
+        <input type="text" class="q" id="specQ" style="border:0!important;background:transparent!important;padding:8px 0"
+               placeholder="Describe the job, or paste a product code — e.g. &quot;alternative to a Thorn HiPak 400W&quot;"
+               aria-label="Ask the specifier">
+        <button class="btn btn--ink btn--sm" id="specGo">Search</button>
+      </div>
+      <div class="spec-body" id="specBody">
+        <p class="small" style="color:var(--ink3)">Type a query and press Search, use a quick prompt, or drop in a photo or a competitor spec sheet below.</p>
+      </div>
+      <div style="padding:0 19px 16px">
+        <label class="drop" id="specDrop">
+          <input type="file" id="specFile" accept="image/*,application/pdf" aria-label="Upload a competitor spec sheet or a photo of the existing fitting">
+          <span class="di">&#8679;</span>
+          <span class="dt">Drop a photo of the existing fitting, or a competitor spec sheet (PDF)</span>
+          <span class="dh">Multimodal search &mdash; the assistant matches the image or document to the closest Bri-Tek equivalent</span>
+        </label>
+      </div>
+      <div class="chat-quick" style="padding:0 19px 16px">
+        <button data-q="lighting">Highbay alternative</button>
+        <button data-q="solar">Warehouse roof solar</button>
+        <button data-q="infrared">Infrared for a workshop</button>
+        <button data-q="ev">EV charging for a depot</button>
+        <button data-q="photo">&#128247; Photo of my old fixture</button>
+        <button data-q="specsheet">&#128196; Competitor spec sheet</button>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card card--flat">
+        <h3 class="d4">Answers both routes</h3>
+        <p class="small" style="margin-top:7px">A product code gets an equivalence. A description of a building or fleet gets a full specification. Same box.</p>
+      </div>
+      <div class="card card--flat">
+        <h4 class="d4">It cannot invent</h4>
+        <p class="small" style="margin-top:7px">Grounded in the catalogue and stock file, per the team&rsquo;s technology research. If it isn&rsquo;t in the file, it says so and routes to a person &mdash; important when quoting ATEX or MCS-certified work.</p>
+      </div>
+      <div class="card card--flat">
+        <h4 class="d4">An upgrade, not a rebuild</h4>
+        <p class="small" style="margin-top:7px">Bri-Tek already runs a live-chat widget (tawk.to). The recommendation is to upgrade its decision-tree logic to a RAG assistant trained on spec sheets and manuals &mdash; not replace it with something unfamiliar.</p>
+      </div>
+    </div>
+    <div class="card card--flat" style="margin-top:16px">
+      <h4 class="d4">Also on the roadmap: search by photo</h4>
+      <p class="small" style="margin-top:7px">Alongside text queries, the same assistant is designed to accept a photo of an existing fitting or site and match it to the closest Bri-Tek product &mdash; try the &ldquo;photo of my old fixture&rdquo; prompt below for a preview of how that would read back to a visitor.</p>
+    </div>
+  </div>
+</section>
+<!-- NINA SECTIONS -->
+<section class="sec" id="replacement">
+<div class="wrap">
+<div class="head">
+<span class="kick">Route one, answered properly</span>
+<h2 class="d2">“I have someone else’s spec.<br/>Give me the equivalent.”</h2>
+<p class="lead">The single most common enquiry Bri-Tek receives, and the one no competitor site answers on the page.
+        Upload the datasheet or pick a common incumbent — every parameter is compared, and anything the source document
+        does not state is flagged rather than assumed.</p>
+</div>
+<div id="xrefPick" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">
+<button class="btn btn--ghost btn--sm on" data-x="hipak">Thorn HiPak 400W</button>
+<button class="btn btn--ghost btn--sm" data-x="son">250W SON street lantern</button>
+<button class="btn btn--ghost btn--sm" data-x="fluoro">4×18W fluorescent panel</button>
+</div>
+<div class="card" style="margin-bottom:16px;display:flex;gap:22px;flex-wrap:wrap;align-items:center">
+<div style="flex:1;min-width:220px">
+<span class="kick">Detected product</span>
+<p class="d4" id="xrefThem" style="margin-top:8px">—</p>
+</div>
+<div style="font-size:20px;color:var(--ink3)">→</div>
+<div style="flex:1;min-width:220px">
+<span class="kick">Direct replacement</span>
+<p class="d4" id="xrefOurs" style="margin-top:8px;color:var(--navy)">—</p>
+</div>
+<div style="flex:1;min-width:180px">
+<span class="small mono" id="xrefConf" style="font-size:11.5px">—</span>
+<div class="confbar"><i id="xrefFill" style="width:0"></i></div>
+</div>
+</div>
+<div class="xref" id="xrefTable"></div>
+<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+<a class="btn btn--ink" href="quote.html">Add the replacement to my quote</a>
+<button class="btn btn--ghost" data-qualify="1">Have a specialist verify this</button>
+</div>
+<p class="small" style="margin-top:14px;max-width:760px">
+<b>Why the “Check” flags matter.</b> An assistant that quietly fills gaps is worse than useless when the job is ATEX,
+      MCS or emergency-lighting work. Where the incumbent datasheet is silent, or where the answer legally requires sign-off,
+      the row is flagged and routed to a person — the same rule the assistant follows in chat.
+    </p>
+</div>
+</section>
+<!-- /NINA SECTIONS -->
+<!-- ================= CALCULATOR ================= -->
+<section class="sec" id="calculator">
+  <div class="wrap">
+    <div class="head">
+      <span class="kick">Conversion tool &middot; already built &amp; tested</span>
+      <h2 class="d2">The number that ends the conversation.</h2>
+      <p class="lead">Buyers don&rsquo;t return to a catalogue page. They return to a calculator &mdash; and arrive at the enquiry form already sold.</p>
+    </div>
+    <div class="calc">
+      <div class="calc-l">
+        <div class="modesw" id="cMode">
+          <button data-m="area" class="on">Size it from floor area</button>
+          <button data-m="qty">I know the fitting count</button>
+        </div>
+        <div class="fld">
+          <span class="kick" style="display:block;margin-bottom:6px">Space type</span>
+          <select id="cSpace" aria-label="Type of space">
+            <option value="warehouse">Warehouse / distribution</option>
+            <option value="office">Office / commercial</option>
+            <option value="forecourt">Forecourt / canopy</option>
+            <option value="retail">Retail</option>
+          </select>
+        </div>
+
+        <!-- mode A: derive the fitting count from the space -->
+        <div id="modeArea">
+          <div class="two">
+            <div class="fld"><span class="kick" style="display:block;margin-bottom:6px">Floor area m&sup2;</span><input type="number" id="cArea" aria-label="Floor area in square metres" value="2400" min="50" step="50"></div>
+            <div class="fld"><span class="kick" style="display:block;margin-bottom:6px">Mounting height m</span><input type="number" id="cH" aria-label="Mounting height in metres" value="9" min="2" step="0.5"></div>
+          </div>
+        </div>
+
+        <!-- mode B: the visitor sets the fitting count directly -->
+        <div id="modeQty" style="display:none">
+          <div class="fld">
+            <div class="slabel">
+              <span class="kick">Number of fittings</span>
+              <span class="sv"><b id="cQtyV">100</b> fittings</span>
+            </div>
+            <input type="range" id="cQty" min="10" max="2000" step="10" value="100" aria-label="Number of fittings">
+          </div>
+        </div>
+
+        <div class="fld"><span class="kick" style="display:block;margin-bottom:6px">Existing fitting W</span><input type="number" id="cOld" aria-label="Existing fitting wattage" value="400" min="10" step="10"></div>
+
+        <div class="fld">
+          <div class="slabel">
+            <span class="kick">Hours per day</span>
+            <span class="sv"><b id="cHrsV">14</b> hrs</span>
+          </div>
+          <input type="range" id="cHrs" min="1" max="24" step="1" value="14" aria-label="Hours used per day">
+        </div>
+        <div class="fld">
+          <div class="slabel">
+            <span class="kick">Days per week</span>
+            <span class="sv"><b id="cDv">6</b> days</span>
+          </div>
+          <input type="range" id="cD" aria-label="Days used per week" min="1" max="7" value="6">
+        </div>
+        <div class="fld">
+          <div class="slabel">
+            <span class="kick">Tariff</span>
+            <span class="sv"><b id="cTv">26</b> p/kWh</span>
+          </div>
+          <input type="range" id="cT" aria-label="Electricity tariff in pence per kilowatt hour" min="10" max="45" value="26">
+        </div>
+      </div>
+      <div class="calc-r">
+        <span class="sub-l" style="margin-top:0;display:block">Estimated saving</span>
+        <div class="big" style="margin-top:10px">&pound;<span id="oSave">0</span><span class="u"> / year</span></div>
+        <div class="mini">
+          <div><div class="v" id="oQty">0</div><div class="k">Bri-Tek fittings</div></div>
+          <div><div class="v" id="oPay">0<small>yrs</small></div><div class="k">Simple payback</div></div>
+          <div><div class="v" id="oKwh">0<small>MWh</small></div><div class="k">Electricity saved</div></div>
+          <div><div class="v" id="oCo2">0<small>t</small></div><div class="k">CO&#8322;e avoided</div></div>
+        </div>
+        <p class="calc-note">Based on <span id="oSpec" class="mono">150 W UFO highbay</span> replacing your existing fitting like-for-like, at typical installed cost including access and labour. Indicative &mdash; a free site survey confirms lux levels, spacing and emergency requirements.</p>
+
+        <!-- lead hook: the calculator is the conversion point, so the
+             email request happens here rather than on a separate page -->
+        <div class="leadhook" id="leadHook">
+          <span class="lh-l">Take the numbers with you</span>
+          <form class="leadhook-row" id="leadForm">
+            <input type="email" id="leadEmail" aria-label="Your email address for the ROI proposal" required placeholder="you@company.com" aria-label="Work email">
+            <button type="submit">Send Full ROI Proposal to My Email (PDF)</button>
+          </form>
+          <p class="lh-note">A branded PDF with the figures above, the recommended product schedule and grant/finance options.
+            One email, no newsletter. You can preview the document first.</p>
+          <p class="lh-ok" id="leadOk"></p>
+          <div class="calc-foot" style="margin-top:16px">
+            <button class="btn btn--ghost" id="previewPdf" style="border-color:rgba(255,255,255,.32);color:#fff">Preview the proposal</button>
+            <a href="quote.html" style="color:#9DB2D8;font-size:13px">or book a free site survey</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= AI AUDIT & ROI GENERATOR ================= -->
+<section class="sec" id="audit-ai">
+  <div class="wrap">
+    <div class="head">
+      <span class="kick">AI-powered audit &amp; ROI generator &middot; Phase 2 concept, simulated here</span>
+      <h2 class="d2">Scan a bill. Get a proposal back.</h2>
+      <p class="lead">The team's technology research proposed automating the first pass of an energy audit: a client uploads a utility bill,
+        the assistant extracts consumption and tariff, and a draft ROI proposal comes back in minutes rather than after a site visit.</p>
+    </div>
+    <div class="spec-box">
+      <div class="spec-in" style="flex-wrap:wrap;gap:12px">
+        <span style="color:var(--ink3)">&#128196;</span>
+        <select id="auditFuel" aria-label="Fuel type on the bill" style="width:auto">
+          <option value="elec">Electricity bill</option>
+          <option value="gas">Gas bill</option>
+        </select>
+        <input type="number" id="auditSpend" aria-label="Annual energy spend in pounds" value="18400" min="500" step="100" placeholder="Annual spend £" style="width:160px">
+        <button class="btn btn--ink btn--sm" id="auditGo" style="margin-left:auto">Generate audit</button>
+      </div>
+
+      <div class="grid g2" style="padding:19px;gap:14px">
+        <label class="drop" id="billDrop">
+          <input type="file" id="billFile" accept="application/pdf,image/*" aria-label="Upload an energy bill">
+          <span class="di">&#128196;</span>
+          <span class="dt">Upload a utility bill</span>
+          <span class="dh">PDF or photo &mdash; consumption, tariff and standing charge are read off automatically</span>
+        </label>
+        <label class="drop" id="planDrop">
+          <input type="file" id="planFile" accept="application/pdf,image/*,.dwg" aria-label="Upload a floor plan or site drawing">
+          <span class="di">&#128506;</span>
+          <span class="dt">Upload a floor plan</span>
+          <span class="dh">PDF, image or DWG &mdash; returns an indicative fitting count, spacing and layout note</span>
+        </label>
+      </div>
+      <div id="planOut" style="padding:0 19px 8px;display:none"></div>
+
+      <div class="spec-body" id="auditBody" style="padding-top:0">
+        <p class="small" style="color:var(--ink3)">Drop a bill above, or just set an annual spend, then press Generate audit.</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:14px;max-width:760px">
+      <b>Why this is scoped for Phase 2, not launch.</b> The team's roadmap sequences a WordPress-or-Shopify rebuild plus the RAG assistant
+      first, to handle the busy September&ndash;January enquiry season, then layers the room visualiser refinements, this audit generator and a
+      fuller interactive ROI calculator on top once the core site is stable.
+    </p>
+  </div>
+</section>
+<!-- ================= SERVICE CHAIN ================= -->
+<section class="sec sec--paper2" id="chain">
+<div class="wrap">
+<div class="head center">
+<span class="kick">The business model, made visible</span>
+<h2 class="d2">Audit. Design. Supply. Install. Finance.</h2>
+<p class="lead">Bri-Tek already runs the full chain — the current site only really shows “Supply”. Finance is a real, separate service line, not an afterthought.</p>
+</div>
+<div class="chain">
+<div class="c"><div class="num">01</div><h3 class="d4">Audit</h3><p class="small">Free site survey, existing energy use, lux/heat-load assessment.</p></div>
+<div class="c"><div class="num">02</div><h3 class="d4">Design</h3><p class="small">Layout, fitting selection, compliance sign-off (ATEX, MCS).</p></div>
+<div class="c"><div class="num">03</div><h3 class="d4">Supply</h3><p class="small">UK-stocked product, manufactured and warehoused in Bolton.</p></div>
+<div class="c"><div class="num">04</div><h3 class="d4">Install</h3><p class="small">Accredited install teams, insured, project managed end to end.</p></div>
+<div class="c"><div class="num">05</div><h3 class="d4">Finance</h3><p class="small">Grants and financing options, so payback isn’t just a claim.</p></div>
+</div>
+</div>
+</section>
+<!-- ================= CASE STUDY ================= -->
+<section class="sec" id="proof">
+<div class="wrap">
+<div class="head">
+<span class="kick">Proof, not promises</span>
+<h2 class="d2">Case studies with hard numbers already exist.</h2>
+<p class="lead">They just don’t make it onto the current website. On a brochure-led, quote-only site with no prices, the case study <i>is</i> the price justification.</p>
+</div>
+<div class="grid g2">
+<div class="casebox">
+<div class="ph"></div>
+<h3 class="d4">Solar installation — commercial rooftop</h3>
+<p class="small" style="margin-top:7px">Rooftop solar PV install, year-one performance measured against the client’s prior grid spend.</p>
+<div class="metrics">
+<div><div class="n">96,052</div><div class="l">kWh generated, yr 1</div></div>
+<div><div class="n">£24,369</div><div class="l">Saved, yr 1</div></div>
+<div><div class="n">33.87%</div><div class="l">ROI</div></div>
+<div><div class="n">3 yrs</div><div class="l">Payback</div></div>
+</div>
+<div class="srcline">Sourced from Bri-Tek’s own company presentation (solar case study, client + problem + solution + results template).</div>
+</div>
+<div class="casebox">
+<div class="ph"></div>
+<h4 class="d4">Industrial highbay retrofit</h4>
+<p class="small" style="margin-top:7px">400W metal halide replaced one-for-one with 150W LED highbay across a distribution centre.</p>
+<div class="metrics">
+<div><div class="n">63%</div><div class="l">Energy cut</div></div>
+<div><div class="n">~14 mo</div><div class="l">Payback</div></div>
+<div><div class="n">ATEX</div><div class="l">Zone-adjacent areas</div></div>
+</div>
+<div class="srcline">Illustrative figures consistent with the savings calculator methodology above — confirmed per-site via free survey.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- NINA SECTIONS -->
+<section class="sec sec--paper2" id="embed">
+<div class="wrap">
+<div class="head">
+<span class="kick">Contingency plan · ships independently of the rebuild</span>
+<h2 class="d2">If the new site slips,<br/>the assistant still goes live.</h2>
+<p class="lead">The busiest enquiry window is September to January. A site rebuild can slip; a single script tag cannot.
+        The assistant on this page is a self-contained module — it injects its own markup and styles and has no
+        dependency on the rest of the site, so it can be dropped onto the <b>current</b> Bri-Tek WordPress site in an afternoon
+        and start qualifying leads while the rebuild finishes.</p>
+</div>
+<div class="embed">
+<div class="embed-l">
+<span class="kick">One tag, any page</span>
+<h3 class="d3" style="margin:10px 0 8px">Deploy on the existing site</h3>
+<p class="small">Paste before <span class="mono">&lt;/body&gt;</span> in the current theme, or add it through a header-and-footer
+          plugin. No theme changes, no database changes, nothing to migrate afterwards.</p>
+<div class="snippet" id="snipCode">&lt;<span class="tag">script</span> <span class="att">src</span>=<span class="str">"https://britektechnologies.com/britek-assistant.js"</span> <span class="att">defer</span>&gt;&lt;/<span class="tag">script</span>&gt;</div>
+<button class="copybtn" id="copySnip">Copy embed code</button>
+<ul class="jlist" style="margin-top:18px">
+<li>→ Runs alongside the existing tawk.to widget, or replaces it</li>
+<li>→ Same retrieval corpus and the same lead grading as the new site</li>
+<li>→ Qualified enquiries reach the team by the existing route from day one</li>
+<li>→ When the rebuild ships, the tag is simply already there</li>
+</ul>
+</div>
+<div class="embed-r">
+<span class="kick">Tuesday, 02:14</span>
+<p class="small" style="margin:10px 0 14px">Nobody is in the office. The enquiry still gets answered, priced and captured.</p>
+<div class="cv" role="img" aria-label="Illustration of an out-of-hours conversation: a visitor asks for a metal halide replacement, the assistant returns the equivalent Bri-Tek fitting with annual saving and payback, then captures the enquiry in writing without a phone call.">
+<div class="cv-head"><i></i><span>Bri-Tek assistant</span><b>Online</b></div>
+<div class="cv-body">
+<div class="cv-t">02:14</div>
+<div class="cv-m cv-you">We&rsquo;ve got 24 × 400 W metal halide highbays across a 2,400 m² warehouse. What&rsquo;s your equivalent, and what would it actually save us?</div>
+<div class="cv-m cv-bot"><b>150 W UFO Highbay</b> replaces a 400 W metal halide one-for-one at 9 m on your existing 10 × 10 m grid — 24,000 lm maintained, so more usable light at end of life, not less.</div>
+<div class="cv-m cv-bot cv-fig">
+<span><b>£6,814</b>saved / year</span>
+<span><b>11 mo</b>simple payback</span>
+<span><b>26.2</b>MWh saved</span>
+</div>
+<div class="cv-t">02:16</div>
+<div class="cv-m cv-you">Useful. Can you put that in writing? I don&rsquo;t want a sales call.</div>
+<div class="cv-m cv-bot">Understood — noted as <b>email only</b>. I&rsquo;ve attached the figures and the datasheet. A surveyor confirms lux and spacing before anything is quoted firm.</div>
+</div>
+<div class="cv-out">
+<span class="cv-tick" aria-hidden="true">&#10003;</span>
+<div><b>Qualified enquiry in the inbox by 07:00</b>
+<span>Product, quantity, site size and contact preference already captured — no call, no form abandoned, no lead lost to the night.</span></div>
+</div>
+</div>
+<div class="cv-note">Figures match the savings calculator above. The assistant answers from the same product corpus as the new site, so the two never disagree.</div>
+<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+<a class="btn btn--ghost btn--sm" href="widget.html">Open the standalone demo</a>
+<button class="btn btn--ink btn--sm" data-qualify="1">Try the assistant here</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- /NINA SECTIONS -->
+<!-- ================= KPI TARGETS ================= -->
+<!-- ACCESS TEASER -->
+<section class="sec sec--paper2" id="access">
+<div class="wrap">
+<div class="head center">
+<span class="kick">Phase 2 · soft launch, measured for 90 days</span>
+<h2 class="d2">Built for the people most trade websites lock out.</h2>
+<p class="lead">Three groups, three different problems. None of them is solved by a widget that makes the text bigger.</p>
+</div>
+<div class="grid g3">
+<div class="divcard" style="cursor:default">
+<div aria-hidden="true" class="ic">👁</div>
+<h3 class="d4">Blind and low vision</h3>
+<p class="small" style="margin-top:6px">Real image descriptions, datasheets a screen reader can actually open, full keyboard operation, headings in proper order, and a text equivalent for the visualiser.</p>
+</div>
+<div class="divcard" style="cursor:default">
+<div aria-hidden="true" class="ic">👂</div>
+<h3 class="d4">Deaf and hard of hearing</h3>
+<p class="small" style="margin-top:6px">Captions and a full transcript on every video, no audio-only content, Relay UK accepted openly, and a written route to a human on every page.</p>
+</div>
+<div class="divcard" style="cursor:default">
+<div aria-hidden="true" class="ic">💬</div>
+<h3 class="d4">Non-speaking &amp; speech difficulties</h3>
+<p class="small" style="margin-top:6px">Every journey finishable without speaking, “email or text only” as a real preference Bri-Tek honours, and written quotations by default.</p>
+</div>
+</div>
+<p class="small center" style="margin-top:22px;max-width:760px;margin-left:auto;margin-right:auto">
+      The benchmark is WCAG 2.2 AA and the procurement standard in UK and European tenders is EN 301 549.
+      Bri-Tek supplies local government and education, both of which score accessibility in tender questionnaires.
+    </p>
+<div class="hero-cta" style="margin-top:22px">
+<a class="btn btn--glow" href="accessibility.html">See the full accessibility commitment</a>
+<button class="btn btn--ghost" id="axOpenHome">Try the access settings</button>
+</div>
+</div>
+</section>
+<!-- /ACCESS TEASER -->
+<section class="sec sec--paper3">
+<div class="wrap">
+<div class="head center">
+<span class="kick">How we’ll know it worked · 12 months post-launch</span>
+<h2 class="d2">Five numbers, tracked from day one.</h2>
+<p class="lead">Every target below is a percentage improvement on a baseline recorded before launch — nothing here is a current traffic figure.</p>
+</div>
+<div class="kpi">
+<div class="c"><div class="v">+50%</div><div class="l">Unpaid search sessions</div></div>
+<div class="c"><div class="v">+75%</div><div class="l">Enquiries / month</div></div>
+<div class="c"><div class="v">2.5%+</div><div class="l">Site-wide conversion rate</div></div>
+<div class="c"><div class="v">2 min+</div><div class="l">Time on product pages</div></div>
+<div class="c"><div class="v">4 in 10</div><div class="l">Visits reaching a product page</div></div>
+</div>
+</div>
+</section>
+<!-- ================= FOOTER ================= -->
+</main>
+<footer aria-label="Site footer" class="foot">
+<div class="wrap">
+<div style="max-width:640px">
+<span class="kick" style="color:#6E82A0">Where this goes next</span>
+<h2 class="d2" style="margin-top:14px">A working prototype for early review.</h2>
+<p style="color:#9FB0C9;margin-top:15px;font-size:15.5px;line-height:1.6">
+        Built to sit alongside the shortlisted providers’ proposals — every provider can be asked to quote against this,
+        rather than a blank brief.
+      </p>
+</div>
+<div class="fgrid">
+<div>
+<div style="display:flex;align-items:center;gap:8px;color:#fff"><svg aria-hidden="true" class="mk" viewbox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><defs><lineargradient id="btg2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6E82E8"></stop><stop offset=".48" stop-color="#2E40A8"></stop><stop offset="1" stop-color="#101B52"></stop></lineargradient></defs><path d="M22 1.5 42.5 22 22 42.5 1.5 22Z" fill="url(#btg2)" stroke="none"></path><path d="M22 10.5c3.9 5.2 6.6 8.8 6.6 12.8a6.6 6.6 0 0 1-13.2 0c0-4 2.7-7.6 6.6-12.8Z" fill="#fff"></path><path d="M22 16.8c2 2.7 3.3 4.6 3.3 6.6a3.3 3.3 0 0 1-6.6 0c0-2 1.3-3.9 3.3-6.6Z" fill="#7E93F0"></path></svg><span class="wordmark"><span class="w1">BRI-TEK</span><span class="w2">TECHNOLOGIES</span></span></div>
+<p style="margin-top:12px;color:#6E82A0;font-size:12.5px;line-height:1.6">
+          Unit G10, Hartford House, Weston Street, Bolton, BL3 2AW<br/>
+          0161 850 0905 · info@britektechnologies.com<br/>
+          Company No. 07286943 · VAT GB 994 512 685
+        </p>
+</div>
+<div><h2>Ranges</h2><ul><li><a href="products.html#lighting-led">LED lighting</a></li><li><a href="products.html#street">Street lighting</a></li><li><a href="products.html#solar-panels">Solar &amp; storage</a></li><li><a href="products.html#ev">EV charging</a></li><li><a href="products.html#infrared">Infrared heating</a></li></ul></div>
+<div><h2>Tools</h2><ul><li><a href="index.html#visualise">Room visualiser</a></li><li><a href="index.html#specifier">AI specifier</a></li><li><a href="index.html#replacement">Direct replacement</a></li><li><a href="index.html#embed">Assistant on the current site</a></li><li><a href="index.html#calculator">Savings calculator</a></li><li><a href="index.html#audit-ai">AI audit &amp; ROI generator</a></li><li><a href="accessibility.html">Accessibility settings</a></li><li><a href="quote.html">Request a quote</a></li></ul></div>
+<div><h2>Prototype</h2><ul><li>Group 10 team</li><li>UoB × Gradcore</li><li>July 2026</li></ul></div>
+</div>
+</div>
+</footer>
+
+<!-- ================= PROPOSAL DOCUMENT (branded PDF preview) ================= -->
+<div class="pdfmask" id="pdfMask" role="dialog" aria-label="Draft ROI proposal" aria-modal="true">
+  <div class="pdfdoc">
+    <div class="pdfbar">
+      <span class="pb-t">Draft proposal &middot; generated from your inputs</span>
+      <button id="pdfPrint" class="pri">Download / Print PDF</button>
+      <button id="pdfClose">Close</button>
+    </div>
+    <div class="pdfcover">
+      <span class="pl">Bri-Tek Technologies &middot; Energy proposal</span>
+      <h3 id="pdfTitle">LED lighting retrofit &mdash; draft ROI proposal</h3>
+      <p id="pdfSub">Prepared for a prospective client &middot; indicative figures, subject to a free site survey</p>
+    </div>
+    <div class="pdfbody" id="pdfBody"></div>
+    <div class="pdffoot">
+      Bri-Tek Technologies Ltd &middot; Unit G10, Hartford House, Weston Street, Bolton, BL3 2AW &middot; 0161 850 0905 &middot;
+      info@britektechnologies.com &middot; Company No. 07286943 &middot; VAT GB 994 512 685<br>
+      ISO 9001 &middot; ISO 14001 &middot; OHSAS 18001 &middot; MCS accredited &middot; HIES insured.
+      Figures are indicative and generated by a prototype; a free site survey confirms lux levels, spacing, emergency provision and installed cost.
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)},
+    $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+
+
+/* ---------- calculator (space-type presets, verified logic) ---------- */
+var CP={
+  warehouse:{w:150,per:100,cost:260,hf:1,s:'150 W UFO highbay',d:[2400,9,400]},
+  office:   {w:40, per:9,  cost:95, hf:0,s:'40 W UGR&lt;19 panel',d:[420,2.8,72]},
+  forecourt:{w:100,per:55, cost:290,hf:1,s:'100 W canopy light',d:[900,5,250]},
+  retail:   {w:25, per:12, cost:80, hf:0,s:'25 W track spot',   d:[600,3.2,70]}};
+function n(id){return parseFloat($(id).value)||0}
+var cMode='area';
+/* Last computed result, shared with the proposal document so the PDF
+   always reflects exactly what is on screen. */
+var RESULT={};
+function calc(){
+  var p=CP[$('#cSpace').value], area=n('#cArea'), h=n('#cH'), oldW=n('#cOld'),
+      hrs=n('#cHrs'), d=n('#cD'), t=n('#cT');
+  $('#cDv').textContent=d; $('#cTv').textContent=t; $('#cHrsV').textContent=hrs;
+  var hfac=p.hf?Math.max(.55,Math.min(1.6,h/9)):1,
+      per=p.per*hfac,
+      qty;
+  if(cMode==='qty'){
+    qty=Math.max(1,Math.round(n('#cQty')));
+    $('#cQtyV').textContent=qty.toLocaleString('en-GB');
+    area=Math.round(qty*per);              // implied area, for the proposal
+  }else{
+    qty=Math.max(1,Math.ceil(area/per));
+    $('#cQty').value=Math.min(2000,Math.max(10,qty));
+    $('#cQtyV').textContent=qty.toLocaleString('en-GB');
+  }
+  var hy=hrs*d*52,
+      kwh=Math.max(0,oldW-p.w)/1000*hy*qty,
+      save=kwh*t/100,
+      capex=qty*p.cost,
+      pay=save>0?capex/save:0;
+  $('#oSave').textContent=Math.round(save).toLocaleString('en-GB');
+  $('#oQty').textContent=qty.toLocaleString('en-GB');
+  $('#oKwh').innerHTML=(kwh/1000).toFixed(1)+'<small>MWh</small>';
+  $('#oCo2').innerHTML=(kwh*0.207/1000).toFixed(1)+'<small>t</small>';
+  $('#oPay').innerHTML = !pay ? '—'
+      : (pay<1.5 ? Math.round(pay*12)+'<small>months</small>' : pay.toFixed(1)+'<small>yrs</small>');
+  $('#oSpec').innerHTML=p.s;
+
+  var spEl=$('#cSpace'), spOpt=spEl.options[spEl.selectedIndex];
+  RESULT={space:spOpt?spOpt.textContent:'',spec:p.s,area:area,height:h,
+          oldW:oldW,newW:p.w,qty:qty,hrs:hrs,days:d,tariff:t,kwh:kwh,save:save,
+          capex:capex,pay:pay,co2:kwh*0.207/1000,mode:cMode};
+}
+['#cSpace','#cArea','#cH','#cOld','#cHrs','#cD','#cT','#cQty'].forEach(function(s){
+  $(s).addEventListener('input',calc); $(s).addEventListener('change',calc);
+});
+$('#cSpace').addEventListener('change',function(){
+  var d=CP[this.value].d;
+  $('#cArea').value=d[0]; $('#cH').value=d[1]; $('#cOld').value=d[2]; calc();
+});
+$$('#cMode button').forEach(function(b){
+  b.onclick=function(){
+    $$('#cMode button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on'); cMode=b.dataset.m;
+    $('#modeArea').style.display = cMode==='area' ? '' : 'none';
+    $('#modeQty').style.display  = cMode==='qty'  ? '' : 'none';
+    calc();
+  };
+});
+calc();
+
+/* ---------- proposal document ---------- */
+function gbp(v){ return '£'+Math.round(v).toLocaleString('en-GB'); }
+function payText(p){
+  return !p ? '—' : (p<1.5 ? Math.round(p*12)+' months' : p.toFixed(1)+' years');
+}
+function buildProposal(){
+  var r=RESULT;
+  $('#pdfTitle').textContent=r.spec.replace(/<[^>]+>/g,'')+' retrofit — draft ROI proposal';
+  $('#pdfSub').innerHTML=r.space+' &middot; '+r.qty.toLocaleString('en-GB')+' fittings &middot; '+
+    'prepared '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  $('#pdfBody').innerHTML=
+    '<div class="pdfsec"><h4>Headline result</h4><div class="pdfgrid">'+
+      '<div><div class="n">'+gbp(r.save)+'</div><div class="l">Saved per year</div></div>'+
+      '<div><div class="n">'+payText(r.pay)+'</div><div class="l">Simple payback</div></div>'+
+      '<div><div class="n">'+(r.kwh/1000).toFixed(1)+' MWh</div><div class="l">Electricity saved</div></div>'+
+      '<div><div class="n">'+r.co2.toFixed(1)+' t</div><div class="l">CO&#8322;e avoided</div></div>'+
+    '</div></div>'+
+
+    '<div class="pdfsec"><h4>Site as assessed</h4><table class="pdftable">'+
+      '<tr><th>Space type</th><td>'+r.space+'</td></tr>'+
+      '<tr><th>'+(r.mode==='qty'?'Implied floor area':'Floor area')+'</th><td>'+r.area.toLocaleString('en-GB')+' m&sup2;</td></tr>'+
+      '<tr><th>Mounting height</th><td>'+r.height+' m</td></tr>'+
+      '<tr><th>Operating hours</th><td>'+r.hrs+' hrs/day, '+r.days+' days/week ('+(r.hrs*r.days*52).toLocaleString('en-GB')+' hrs/year)</td></tr>'+
+      '<tr><th>Electricity tariff</th><td>'+r.tariff+' p/kWh</td></tr>'+
+    '</table></div>'+
+
+    '<div class="pdfsec"><h4>Recommended schedule</h4><table class="pdftable">'+
+      '<tr><th>Existing fitting</th><td>'+r.oldW+' W &times; '+r.qty.toLocaleString('en-GB')+'</td></tr>'+
+      '<tr><th>Proposed Bri-Tek fitting</th><td>'+r.spec.replace(/<[^>]+>/g,'')+'</td></tr>'+
+      '<tr><th>Quantity</th><td>'+r.qty.toLocaleString('en-GB')+'</td></tr>'+
+      '<tr><th>Connected load reduction</th><td>'+Math.round((1-r.newW/Math.max(r.oldW,1))*100)+'%</td></tr>'+
+      '<tr><th>Indicative installed cost</th><td>'+gbp(r.capex)+'</td></tr>'+
+    '</table></div>'+
+
+    '<div class="pdfsec"><h4>Next steps</h4>'+
+      '<p style="font-size:13.5px;line-height:1.65;color:#4E5D6E">1. Free site survey to confirm lux levels, spacing, emergency provision and access requirements.<br>'+
+      '2. Detailed design and compliance sign-off (ATEX / MCS where applicable).<br>'+
+      '3. Supply from UK stock in Bolton, install by accredited teams.<br>'+
+      '4. Finance and grant options assessed against the payback above &mdash; Bri-Tek runs this as a separate service line.</p>'+
+    '</div>';
+}
+function openPdf(){ buildProposal(); $('#pdfMask').classList.add('open'); document.body.style.overflow='hidden'; }
+function closePdf(){ $('#pdfMask').classList.remove('open'); document.body.style.overflow=''; }
+$('#previewPdf').onclick=openPdf;
+$('#pdfClose').onclick=closePdf;
+$('#pdfPrint').onclick=function(){ window.print(); };
+$('#pdfMask').addEventListener('click',function(e){ if(e.target===this) closePdf(); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePdf(); });
+
+/* ---------- ROI email capture ---------- */
+$('#leadForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var v=$('#leadEmail').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return;
+  $('#leadOk').innerHTML='&#10003; Proposal queued for <b>'+v.replace(/</g,'&lt;')+'</b> &mdash; '+
+    gbp(RESULT.save)+' per year, payback '+payText(RESULT.pay)+', '+RESULT.qty.toLocaleString('en-GB')+' fittings.<br>'+
+    '<span style="color:#8E9EBC">Prototype, so nothing was sent. On the live site this arrives as a branded PDF within a minute and lands in the CRM as a qualified enquiry.</span>';
+  $('#leadHook').classList.add('sent');
+  openPdf();
+});
+
+/* ---------- room visualiser ---------- */
+var KST=[[2700,255,184,112],[3000,255,203,150],[3500,255,222,186],[4000,255,233,206],
+        [5000,253,246,238],[5700,238,243,255],[6500,219,232,255]];
+function kRGB(k){
+  for(var j=0;j<KST.length-1;j++){
+    if(k<=KST[j+1][0]){var a=KST[j],b=KST[j+1],t=(k-a[0])/(b[0]-a[0]);
+      return [Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t),Math.round(a[3]+(b[3]-a[3])*t)];}
+  } return [219,232,255];
+}
+function kNm(k){return k<3000?'warm':k<3800?'warm neutral':k<4600?'neutral':k<5600?'cool':'daylight'}
+var SP={
+  warehouse:{area:2400,lux:250,per:100,
+    fits:[{n:'UFO Highbay 150W',w:150,lw:50,lh:11,lr:7,ct:3},
+          {n:'Linear Highbay 150W',w:150,lw:96,lh:8,lr:4,ct:3}],
+    props:[[9,11,34],[24,10,42],[42,11,30],[60,10,44],[77,11,36],[90,9,26]]},
+  office:{area:420,lux:400,per:9,
+    fits:[{n:'LED Panel 40W · UGR<19',w:40,lw:78,lh:15,lr:3,ct:4},
+          {n:'Linear suspended 35W',w:35,lw:110,lh:6,lr:3,ct:3}],
+    props:[[12,17,13],[36,17,13],[60,17,13],[84,13,13]]},
+  forecourt:{area:900,lux:160,per:30,
+    fits:[{n:'Canopy light 100W',w:100,lw:62,lh:12,lr:6,ct:3},
+          {n:'Floodlight 200W IP66',w:200,lw:44,lh:16,lr:5,ct:3}],
+    props:[[16,9,30],[40,22,17],[70,9,30],[86,12,22]]},
+  retail:{area:600,lux:520,per:12,
+    fits:[{n:'Track spot 25W',w:25,lw:22,lh:11,lr:6,ct:5},
+          {n:'IP65 downlight 18W',w:18,lw:17,lh:10,lr:9,ct:5}],
+    props:[[10,14,20],[30,14,20],[50,14,20],[70,14,20],[88,10,20]]}
+};
+var vS='warehouse', vF=0;
+function buildFit(){
+  var box=$('#segFit'); box.innerHTML='';
+  SP[vS].fits.forEach(function(f,n){
+    var b=document.createElement('button');
+    b.textContent=f.n; b.className=(n===vF?'on':'');
+    b.onclick=function(){vF=n;buildFit();paintViz();};
+    box.appendChild(b);
+  });
+}
+function paintViz(){
+  var sp=SP[vS], f=sp.fits[vF],
+      k=parseInt($('#kSl').value,10), dim=parseInt($('#dSl').value,10),
+      c=kRGB(k), rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',
+      sc=$('#scene');
+  sc.style.setProperty('--kc',rgb);
+  sc.style.setProperty('--ki',(dim/100*0.95).toFixed(2));
+  var rig=$('#rig'); rig.innerHTML='';
+  for(var i=0;i<f.ct;i++){
+    var d=document.createElement('div'); d.className='lum';
+    d.style.setProperty('--lw',f.lw+'px'); d.style.setProperty('--lh',f.lh+'px');
+    d.style.setProperty('--lr',f.lr+'px');
+    if(i===Math.floor(f.ct/2)) d.innerHTML='<div class="cone"></div>';
+    rig.appendChild(d);
+  }
+  var po=$('#pools'); po.innerHTML='';
+  for(var j=0;j<f.ct;j++){ var p=document.createElement('div'); p.className='pool'; po.appendChild(p); }
+  var pr=$('#props'); pr.innerHTML='';
+  sp.props.forEach(function(a){
+    var e=document.createElement('div'); e.className='pr';
+    e.style.left=a[0]+'%'; e.style.width=a[1]+'%'; e.style.height=a[2]+'%';
+    pr.appendChild(e);
+  });
+  var qty=Math.max(1,Math.round(sp.area/sp.per));
+  $('#rLux').textContent=Math.round(sp.lux*dim/100);
+  $('#rQty').textContent=qty;
+  $('#rLoad').textContent=(qty*f.w/1000).toFixed(1);
+  $('#rK').textContent=k; $('#rKn').textContent=kNm(k);
+  $('#rDim').textContent=dim;
+}
+$$('#segSpace button').forEach(function(b){
+  b.onclick=function(){
+    $$('#segSpace button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on'); vS=b.dataset.v; vF=0; buildFit(); paintViz();
+  };
+});
+$('#kSl').oninput=paintViz; $('#dSl').oninput=paintViz;
+buildFit(); paintViz();
+
+/* ---------- AI audit & ROI generator (simulated) ---------- */
+var auditTms=[];
+$('#auditGo').onclick=function(){
+  auditTms.forEach(clearTimeout); auditTms=[];
+  var fuel=$('#auditFuel').value, spend=parseFloat($('#auditSpend').value)||0;
+  var body=$('#auditBody');
+  body.innerHTML='<span class="think"><i></i><i></i><i></i></span>';
+  auditTms.push(setTimeout(function(){
+    var tariff = fuel==='elec' ? 26 : 7;
+    // Bill-based first pass: only a share of the bill is attributable to the target end-use,
+    // and only a share of THAT is recoverable by the recommended measure. Payback is modelled
+    // per measure type (roughly size-independent), matching the site-survey calculator above.
+    var share    = fuel==='elec' ? 0.30 : 0.75;  // lighting ~30% of a typical industrial elec bill; heating ~75% of a gas bill
+    var saveFrac = fuel==='elec' ? 0.55 : 0.30;  // LED retrofit vs. far-infrared retrofit recoverable fraction
+    var paybackYrs = fuel==='elec' ? 1.1 : 3.2;  // representative payback for each measure type
+    var targetSpend = spend*share;
+    var kwh = Math.round(targetSpend / (tariff/100));
+    var ledSaveKwh = Math.round(kwh*saveFrac);
+    var ledSaveGBP = Math.round(targetSpend*saveFrac);
+    var capex = Math.round(ledSaveGBP*paybackYrs);
+    var measure = fuel==='elec' ? 'an LED lighting retrofit, sized against this consumption profile' : 'a far-infrared heating retrofit, since gas spend usually points at space heating';
+    var h='<p style="font-size:14.5px;line-height:1.6"><b>Extracted from the '+(fuel==='elec'?'electricity':'gas')+' bill:</b> roughly '+kwh.toLocaleString('en-GB')+' kWh/year of '+(fuel==='elec'?'lighting-attributable':'heating-attributable')+' consumption, at an average '+tariff+'p/kWh tariff.</p>'+
+      '<div class="hit">'+
+        '<div class="h best"><div class="t">Recommended measure</div><div class="s">'+measure+'<br><b>Matched to spend</b></div><div class="a">See products &rarr;</div></div>'+
+        '<div class="h"><div class="t">Estimated saving</div><div class="s">&pound;'+ledSaveGBP.toLocaleString('en-GB')+' / year<br>'+ledSaveKwh.toLocaleString('en-GB')+' kWh avoided<br><b>on the affected load</b></div><div class="a">Compare &rarr;</div></div>'+
+        '<div class="h"><div class="t">Simple payback</div><div class="s">&asymp; '+paybackYrs.toFixed(1)+' years<br>Indicative capex &pound;'+capex.toLocaleString('en-GB')+'<br><b>Before Finance &amp; grants</b></div><div class="a">Ask Finance &rarr;</div></div>'+
+      '</div>'+
+      '<div style="display:flex;gap:9px;margin-top:14px;flex-wrap:wrap">'+
+        '<button class="btn btn--ink btn--sm" id="auditPdf">Download draft proposal (PDF)</button>'+
+        '<a class="btn btn--ghost btn--sm" href="quote.html">Book a site survey</a>'+
+        '<button class="btn btn--ghost btn--sm" data-qualify="1">Send it to my email</button>'+
+      '</div>'+
+      '<div class="srcline">Simulated demo &mdash; figures are indicative, not a real bill scan. Consistent with the savings-calculator methodology and the solar case study above (96,052 kWh / &pound;24,369 / 33.87% ROI, year one).</div>';
+    body.innerHTML=h;
+    $('#auditPdf').onclick=openPdf;
+  },1500));
+};
+
+/* bill upload: reads the file locally to prove the affordance, then
+   fills the fields the scan would have populated */
+wireDrop('#billDrop','#billFile',function(f){
+  var dz=$('#billDrop');
+  dz.classList.add('done');
+  dz.innerHTML='<span class="di">&#10003;</span><span class="dt">'+f.name+'</span>'+
+    '<span class="dh">'+kb(f)+' &middot; scanned &mdash; consumption and tariff extracted</span>';
+  $('#auditFuel').value='elec';
+  $('#auditSpend').value='18400';
+  setTimeout(function(){ $('#auditGo').click(); },500);
+});
+
+/* floor plan upload: returns a layout first pass */
+wireDrop('#planDrop','#planFile',function(f){
+  var dz=$('#planDrop'), out=$('#planOut');
+  dz.classList.add('done');
+  dz.innerHTML='<span class="di">&#10003;</span><span class="dt">'+f.name+'</span>'+
+    '<span class="dh">'+kb(f)+' &middot; plan read &mdash; areas and mounting grid detected</span>';
+  out.style.display='block';
+  out.innerHTML='<span class="think"><i></i><i></i><i></i></span>';
+  setTimeout(function(){
+    out.innerHTML='<div class="hit" style="margin-top:0">'+
+      '<div class="h best"><div class="t">Detected areas</div><div class="s">Warehouse floor 1,840 m&sup2;<br>Mezzanine office 320 m&sup2;<br>Loading canopy 240 m&sup2;<br><b>3 zones</b></div><div class="a">Zone by zone &rarr;</div></div>'+
+      '<div class="h"><div class="t">Indicative layout</div><div class="s">10 &times; 10 m grid, 9 m mounting<br>19 highbay + 36 panel + 4 canopy<br><b>59 fittings</b></div><div class="a">Use in calculator &rarr;</div></div>'+
+      '<div class="h"><div class="t">Flagged for survey</div><div class="s">Racking not shown on plan<br>Emergency escape route unmarked<br><b>Needs a site visit</b></div><div class="a">Book a survey &rarr;</div></div>'+
+    '</div>'+
+    '<div class="srcline">Simulated plan read. On the live build this drives the fitting count in the calculator; anything the drawing does not show is flagged rather than assumed.</div>';
+  },1400);
+});
+
+/* ---------- AI specifier (simulated) ---------- */
+var SPEC_ANSWERS={
+  lighting:{
+    q:'alternative to a Thorn HiPak 400W, 9m mounting, 2400 sqm',
+    intro:'<b>That is a like-for-like highbay swap.</b> The HiPak 400W is a metal halide highbay, so I have matched a 10&times;10 m grid rather than redesigning the layout.',
+    hits:[
+      ['UFO Highbay 150W','24,000 lm &middot; 160 lm/W<br>IP65 &middot; ATEX-adjacent rated<br><b>24 fittings</b>','Closest equivalent',true],
+      ['Linear Highbay 150W','Narrow beam optics<br>For racking aisles<br><b>If you rack out later</b>','Compare',false],
+      ['Emergency variant','3 hr battery, self test<br>Escape route<br><b>3 units</b>','Add',false]
+    ],
+    save:'&pound;6,814 a year saved &middot; 26,208 kWh &middot; 5.4 t CO&#8322;e &middot; payback around 11 months',
+    src:'Sourced from Bri-Tek catalogue &middot; UFO Highbay datasheet &middot; UK stock file. Lux levels confirmed on survey.'
+  },
+  solar:{
+    q:'solar for a 2,000 sqm warehouse roof',
+    intro:'<b>A 2,000 m&sup2; south-facing warehouse roof</b> typically takes a commercial rooftop PV array in the 300&ndash;400 kWp range, before any shading or structural survey.',
+    hits:[
+      ['Britek Solar &middot; commercial PV','300&ndash;400 kWp indicative<br>Rooftop mount<br><b>Structural survey required</b>','Start a survey',true],
+      ['Battery storage add-on','Peak-shaving &amp; export limiting<br>Pairs with PV<br><b>Optional</b>','Compare',false],
+      ['Finance &amp; grants','Payback modelled against tariff<br>Grant eligibility check<br><b>Ask Finance</b>','Enquire',false]
+    ],
+    save:'Indicative only until a structural and shading survey is complete &mdash; comparable installs have returned 30%+ ROI in year one.',
+    src:'Sourced from Bri-Tek company presentation, solar case study (96,052 kWh / &pound;24,369 saved / 33.87% ROI, year one).'
+  },
+  infrared:{
+    q:'far-infrared heating for a workshop',
+    intro:'<b>Far-infrared panels</b> heat people and surfaces directly rather than the air, which suits a workshop with high ceilings and frequent door openings.',
+    hits:[
+      ['Infrared Heating Supplies &middot; panel range','Radiant panel heating<br>Ceiling or wall mount<br><b>Sized to floor area</b>','Get a spec',true],
+      ['Zone controls','Independent zone thermostats<br>Reduces run hours<br><b>Recommended</b>','Add',false],
+      ['Finance &amp; grants','Compare against gas/electric baseline<br><b>Ask Finance</b>','Enquire',false]
+    ],
+    save:'Typical workshop retrofit reduces heating run-cost versus warm-air blowers by cutting heat loss through unnecessary air heating.',
+    src:'Sourced from Bri-Tek Infrared Heating Supplies range &amp; installed-project notes.'
+  },
+  ev:{
+    q:'EV charging for a depot fleet',
+    intro:'<b>Depot charging</b> is usually specified around overnight dwell time and the number of vehicles turning over per shift, not just headline charger speed.',
+    hits:[
+      ['Workplace EV charger &middot; 7kW','Overnight/dwell charging<br>Fleet-friendly<br><b>Per-bay install</b>','Get a spec',true],
+      ['Rapid charger &middot; 50kW+','Fast turnaround<br>Higher grid-connection cost<br><b>For quick-turn fleets</b>','Compare',false],
+      ['Finance &amp; grants','OZEV/grant eligibility check<br><b>Ask Finance</b>','Enquire',false]
+    ],
+    save:'Charging cost modelled against current fuel/mileage spend once fleet size and shift pattern are confirmed.',
+    src:'Sourced from Bri-Tek EV charging range &amp; depot installation notes.'
+  },
+  photo:{
+    q:'[photo attached: existing highbay fitting, warehouse ceiling]',
+    intro:'<b>Image recognised as a 400W metal halide highbay</b> on an open-truss ceiling, roughly 9&ndash;10 m up. This is the same multimodal search the team scoped as a Phase 2 upgrade &mdash; matching a photo instead of a product code or written description.',
+    hits:[
+      ['UFO Highbay 150W','Closest visual + technical match<br>24,000 lm &middot; IP65<br><b>High confidence match</b>','Closest equivalent',true],
+      ['Linear Highbay 150W','Alternative if racking is added<br><b>Worth comparing</b>','Compare',false],
+      ['Speak to a Lighting Specialist','Not fully confident from the photo alone<br><b>Human review</b>','Talk to us',false]
+    ],
+    save:'Full utility-bill and photo scanning is a Phase 2 build &mdash; this preview shows the intended experience once the RAG assistant upgrade ships.',
+    src:'Concept demo only. No image data is processed by this prototype.',
+    xref:'hipak'
+  },
+  specsheet:{
+    q:'[spec sheet attached: competitor luminaire datasheet, PDF]',
+    intro:'<b>Parsed the datasheet</b> and pulled the parameters that decide equivalence &mdash; circuit wattage, maintained lumens, efficacy, CCT, CRI, IP rating, distribution and mounting range. The full parameter-by-parameter comparison is in the cross-reference table below.',
+    hits:[
+      ['UFO Highbay 150W','Direct replacement<br>Same 10&times;10 m grid<br><b>94% parameter match</b>','See comparison',true],
+      ['Emergency variant','3 h integral self-test<br>Escape route<br><b>Add where required</b>','Add',false],
+      ['ATEX Zone 1 / 2 variant','If any part of the area is classified<br><b>Needs technical sign-off</b>','Talk to us',false]
+    ],
+    save:'Nothing in the datasheet is treated as equivalent unless it is in our own catalogue &mdash; where the source document is silent, the row is flagged &ldquo;Check&rdquo; rather than assumed.',
+    src:'Competitor datasheet (uploaded) &times; Bri-Tek catalogue &amp; UK stock file. Comparison generated, not hand-written.',
+    xref:'hipak'
+  }
+};
+var tms=[];
+function renderSpec(key){
+  var a=SPEC_ANSWERS[key];
+  if(!a) return;
+  var q=$('#specQ'), body=$('#specBody');
+  tms.forEach(clearTimeout); tms=[];
+  q.value=''; body.innerHTML='';
+  if(a.xref){ xrefKey=a.xref; paintXref(); }
+  var i=0;
+  (function type(){
+    q.value=a.q.slice(0,i); i++;
+    if(i<=a.q.length){ tms.push(setTimeout(type,24)); }
+    else{
+      q.value=a.q;
+      body.innerHTML='<span class="think"><i></i><i></i><i></i></span>';
+      tms.push(setTimeout(function(){
+        var h='<p style="font-size:14.5px;line-height:1.6">'+a.intro+'</p><div class="hit">';
+        a.hits.forEach(function(x){
+          h+='<div class="h'+(x[3]?' best':'')+'"><div class="t">'+x[0]+'</div><div class="s">'+x[1]+'</div><div class="a">'+x[2]+' &rarr;</div></div>';
+        });
+        h+='</div><div style="margin-top:14px;background:var(--leaf2);padding:12px 14px;font-size:13px;color:#155238;border:1px solid #C4DACF">'+a.save+'</div>'+
+           '<div style="display:flex;gap:9px;margin-top:13px;flex-wrap:wrap">'+
+             '<a class="btn btn--ink btn--sm" href="quote.html">Add to quote</a>'+
+             '<a class="btn btn--ghost btn--sm" href="#replacement">See full comparison</a>'+
+             '<button class="btn btn--ghost btn--sm" data-qualify="1">Ask the assistant</button>'+
+           '</div>'+
+           '<div class="srcline">'+a.src+'</div>';
+        body.innerHTML=h;
+      },1400));
+    }
+  })();
+}
+/* Route a typed query to the closest scripted answer, so the input is
+   real rather than decorative. */
+function routeQuery(t){
+  t=(t||'').toLowerCase();
+  if(/solar|pv|roof|kwp/.test(t))            return 'solar';
+  if(/infrared|heat|workshop|warm air/.test(t)) return 'infrared';
+  if(/ev|charg|fleet|depot|vehicle/.test(t)) return 'ev';
+  if(/datasheet|spec sheet|pdf/.test(t))     return 'specsheet';
+  if(/photo|image|picture/.test(t))          return 'photo';
+  return 'lighting';
+}
+$('#specGo').onclick=function(){ renderSpec(routeQuery($('#specQ').value)); };
+$('#specQ').addEventListener('keydown',function(e){
+  if(e.key==='Enter') renderSpec(routeQuery(this.value));
+});
+$$('.chat-quick button[data-q]').forEach(function(b){
+  b.onclick=function(){ renderSpec(b.dataset.q); };
+});
+/* any "Ask the assistant" control opens the widget on the qualification flow */
+document.addEventListener('click',function(e){
+  var el=e.target.closest&&e.target.closest('[data-qualify]');
+  if(el && window.BritekAssistant){ e.preventDefault(); window.BritekAssistant.qualify(); }
+});
+
+/* ---------- multimodal upload: image or competitor spec sheet ----------
+   Reads the file locally only, to prove the affordance. Nothing is
+   uploaded anywhere - the match below is the scripted demo result. */
+function wireDrop(dropId,inputId,onFile){
+  var dz=$(dropId), fi=$(inputId);
+  dz.onclick=function(){ fi.click(); };
+  dz.ondragover=function(e){ e.preventDefault(); dz.classList.add('over'); };
+  dz.ondragleave=function(){ dz.classList.remove('over'); };
+  dz.ondrop=function(e){
+    e.preventDefault(); dz.classList.remove('over');
+    if(e.dataTransfer.files.length) onFile(e.dataTransfer.files[0]);
+  };
+  fi.onchange=function(){ if(fi.files.length) onFile(fi.files[0]); };
+}
+function fileKind(f){ return /pdf$/i.test(f.name)||f.type==='application/pdf' ? 'pdf' : 'image'; }
+function kb(f){ return (f.size/1024).toFixed(0)+' KB'; }
+
+wireDrop('#specDrop','#specFile',function(f){
+  var kind=fileKind(f), dz=$('#specDrop');
+  dz.classList.add('done');
+  dz.innerHTML='<span class="di">'+(kind==='pdf'?'&#128196;':'&#128247;')+'</span>'+
+    '<span class="dt">'+f.name+'</span>'+
+    '<span class="dh">'+kb(f)+' &middot; '+(kind==='pdf'?'competitor spec sheet':'photograph')+' received &mdash; analysing&hellip;</span>';
+  setTimeout(function(){ renderSpec(kind==='pdf'?'specsheet':'photo'); },700);
+});
+
+/* ---------- direct replacement cross-reference ---------- */
+var XREF={
+  hipak:{
+    them:'Thorn HiPak 400W (metal halide)',
+    ours:'Bri-Tek UFO Highbay 150W',
+    conf:94,
+    rows:[
+      ['Circuit wattage','400 W (+ ballast ~35 W)','150 W','up','63% lower connected load'],
+      ['Lumen output','32,000 lm initial / ~19,000 lm maintained','24,000 lm maintained','up','Higher output at end of life'],
+      ['Efficacy','74 lm/W','160 lm/W','up',''],
+      ['Colour temperature','4000 K','3000 / 4000 / 5700 K','eq','4000 K selected to match'],
+      ['CRI','&ge;65','&ge;80','up',''],
+      ['IP rating','IP65','IP65','eq',''],
+      ['Beam / distribution','90&deg; symmetric','90&deg; / 120&deg; optic options','eq',''],
+      ['Mounting height','8&ndash;14 m','8&ndash;14 m','eq','Same 10&times;10 m grid retained'],
+      ['Restrike time','8&ndash;15 min','Instant','up',''],
+      ['Rated life','20,000 h','50,000 h (L80)','up',''],
+      ['Warranty','1 year','5 years','up',''],
+      ['Emergency variant','Separate luminaire','Integral 3 h self-test','up',''],
+      ['ATEX zone rating','Not rated','Zone 1 / 2 variant available','ck','Zone classification needs technical sign-off']
+    ]
+  },
+  son:{
+    them:'250W SON street lantern',
+    ours:'Bri-Tek Citi series 80W',
+    conf:88,
+    rows:[
+      ['Circuit wattage','250 W (+ gear ~28 W)','80 W','up','71% lower connected load'],
+      ['Lumen output','28,000 lm initial','11,600 lm maintained','ck','Lower raw lumens, higher useful lux on carriageway'],
+      ['Efficacy','112 lm/W','145 lm/W','up',''],
+      ['Colour temperature','2000 K (orange)','3000 / 4000 K','up','Improves recognition and CCTV performance'],
+      ['CRI','&ge;25','&ge;70','up',''],
+      ['IP rating','IP65','IP66','up',''],
+      ['Distribution','Type II','Type II / III / IV optics','eq',''],
+      ['Surge protection','Not fitted','10 kV integral','up',''],
+      ['Controls','Photocell only','NEMA / Zhaga socket, CMS ready','up',''],
+      ['Rated life','16,000 h','100,000 h (L70)','up',''],
+      ['Column compatibility','76 mm spigot','76 mm spigot','eq','Existing columns retained'],
+      ['Warranty','1 year','5 years','up','']
+    ]
+  },
+  fluoro:{
+    them:'4&times;18W recessed fluorescent modular',
+    ours:'Bri-Tek LED Panel 40W UGR&lt;19',
+    conf:96,
+    rows:[
+      ['Circuit wattage','86 W (incl. ballast)','40 W','up','53% lower connected load'],
+      ['Lumen output','5,000 lm initial / ~3,400 lm maintained','4,400 lm maintained','up',''],
+      ['Efficacy','58 lm/W','110 lm/W','up',''],
+      ['Glare rating','UGR 22','UGR&lt;19','up','Meets EN 12464-1 for screen-based work'],
+      ['Colour temperature','4000 K','3000 / 4000 / 5700 K','eq',''],
+      ['CRI','&ge;80','&ge;80 (&ge;90 on request)','eq',''],
+      ['IP rating','IP20','IP20 (IP40 front on request)','eq','Dry interior only'],
+      ['Aperture','600&times;600 mm','600&times;600 mm','eq','Drops into the existing ceiling grid'],
+      ['Controls','Switched','DALI-2 / 1&ndash;10V, presence, daylight','up',''],
+      ['Rated life','12,000 h','50,000 h (L80)','up',''],
+      ['Warranty','1 year','5 years','up','']
+    ]
+  }
+};
+var xrefKey='hipak';
+function paintXref(){
+  var x=XREF[xrefKey];
+  $('#xrefThem').textContent=x.them;
+  $('#xrefOurs').innerHTML=x.ours;
+  $('#xrefConf').textContent=x.conf+'% match confidence';
+  $('#xrefFill').style.width=x.conf+'%';
+  var h='<table><thead><tr>'+
+      '<th>Parameter</th>'+
+      '<th>Detected product &mdash; '+x.them+'</th>'+
+      '<th class="ours">Bri-Tek '+x.ours.replace('Bri-Tek ','')+'</th>'+
+    '</tr></thead><tbody>';
+  x.rows.forEach(function(r){
+    var tag=r[3]==='up'?'<span class="mtag up">Improves</span>'
+           :r[3]==='ck'?'<span class="mtag ck">Check</span>'
+           :'<span class="mtag eq">Match</span>';
+    h+='<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td class="ours">'+r[2]+tag+
+       (r[4]?'<div class="small" style="margin-top:5px;font-size:12px">'+r[4]+'</div>':'')+'</td></tr>';
+  });
+  h+='</tbody></table>';
+  $('#xrefTable').innerHTML=h;
+}
+$$('#xrefPick button').forEach(function(b){
+  b.onclick=function(){
+    $$('#xrefPick button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on'); xrefKey=b.dataset.x; paintXref();
+  };
+});
+paintXref();
+
+/* ---------- embed snippet: copy to clipboard ---------- */
+$('#copySnip').onclick=function(){
+  var t=$('#snipCode').textContent, b=this;
+  var done=function(){
+    b.textContent='Copied ✓'; b.classList.add('done');
+    setTimeout(function(){ b.textContent='Copy embed code'; b.classList.remove('done'); },1800);
+  };
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(done,done); else done();
+};
+})();
+</script>
+<!-- a11y announce -->
+<script>
+/* ---------- publish visualiser state + announce tool results ---------- */
+(function(){
+  "use strict";
+  var $=function(s){return document.querySelector(s)};
+  function txt(id){var e=document.getElementById(id);return e?e.textContent.trim():'';}
+
+  function vizState(){
+    var sp=$('#segSpace button.on'), ft=$('#segFit button.on');
+    return {space:sp?sp.textContent.trim().toLowerCase():'warehouse',
+            fit:ft?ft.textContent.trim():'',
+            qty:txt('rQty'),lux:txt('rLux'),load:txt('rLoad'),
+            k:txt('rK'),kn:txt('rKn'),dim:txt('rDim')};
+  }
+  function sentence(s){
+    return 'Room preview. Space type: '+s.space+'. Fitting: '+s.fit+'. '+s.qty+
+           ' fittings shown. Colour temperature '+s.k+' kelvin, '+s.kn+
+           ' white. Output '+s.dim+' per cent. Average illuminance approximately '+s.lux+
+           ' lux. Total connected load '+s.load+' kilowatts. End of preview.';
+  }
+  var t1;
+  function syncViz(say){
+    var s=vizState(), txt2=sentence(s);
+    try{localStorage.setItem('britekViz',JSON.stringify(s));}catch(e){}
+    var el=document.getElementById('vizAlt');
+    if(el) el.textContent=txt2;
+    if(say&&window.britekAnnounce) window.britekAnnounce(txt2);
+  }
+  function watch(ids,cb){
+    ids.forEach(function(id){
+      var el=document.getElementById(id); if(!el) return;
+      new MutationObserver(cb).observe(el,{childList:true,characterData:true,subtree:true});
+    });
+  }
+  watch(['rQty','rLux','rLoad','rK','rDim'],function(){
+    clearTimeout(t1); t1=setTimeout(function(){syncViz(true);},550);
+  });
+  syncViz(false);
+
+  var t2;
+  watch(['oSave','oQty','oPay','oKwh'],function(){
+    clearTimeout(t2);
+    t2=setTimeout(function(){
+      if(!window.britekAnnounce) return;
+      window.britekAnnounce('Result updated. Estimated saving '+txt('oSave')+
+        ' pounds per year, using '+txt('oQty')+' Bri-Tek fittings. Simple payback '+
+        txt('oPay').replace('yrs',' years')+'. Electricity saved '+
+        txt('oKwh').replace('MWh',' megawatt hours')+'.');
+    },650);
+  });
+})();
+</script>
+<!-- /a11y announce -->
+<!-- a11y slider values -->
+<script>
+(function(){
+  "use strict";
+  function t(id){var e=document.getElementById(id);return e?e.textContent.trim():'';}
+  var k=document.getElementById('kSl'), d=document.getElementById('dSl');
+  function sync(){
+    if(k) k.setAttribute('aria-valuetext', t('rK')+' kelvin, '+t('rKn')+' white');
+    if(d) d.setAttribute('aria-valuetext', t('rDim')+' per cent output');
+  }
+  if(k) k.addEventListener('input',sync);
+  if(d) d.addEventListener('input',sync);
+  document.querySelectorAll('#segSpace button,#segFit button').forEach(function(b){
+    b.addEventListener('click',sync);
+  });
+  sync();
+})();
+</script>
+<!-- /a11y slider values -->
+<!-- scroll spy -->
+<script>
+/* ---------- highlight the nav item for the section you are looking at ----------
+   Uses IntersectionObserver rather than scroll events, so it keeps working
+   with smooth scrolling and inside embedded/managed browser contexts where
+   scroll events are unreliable. Links still navigate normally on click. */
+(function(){
+  "use strict";
+  var links=[].slice.call(document.querySelectorAll('.navl a[data-spy]'));
+  if(!links.length) return;
+  var pairs=links.map(function(a){return {a:a, el:document.getElementById(a.dataset.spy)};})
+                 .filter(function(p){return p.el;});
+  if(pairs.length<2) return;   /* not the home page - keep the static current-page state */
+
+  var visible={}, current=null;
+  function mark(p){
+    if(current===p) return;
+    current=p;
+    links.forEach(function(a){a.classList.remove('on');a.removeAttribute('aria-current');});
+    if(p){p.a.classList.add('on');p.a.setAttribute('aria-current','true');}
+  }
+  function pick(){
+    var best=null;
+    pairs.forEach(function(p){
+      var r=p.el.getBoundingClientRect();
+      if(r.top<=140) best=p;                 /* last section whose top has passed the nav */
+    });
+    if(!best){                                /* nothing has passed yet - use whatever is on screen */
+      pairs.forEach(function(p){ if(!best&&visible[p.a.dataset.spy]) best=p; });
+    }
+    mark(best||pairs[0]);
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ visible[e.target.id]=e.isIntersecting; });
+    pick();
+  },{threshold:[0,0.01,0.5], rootMargin:'-140px 0px -55% 0px'});
+  pairs.forEach(function(p){ io.observe(p.el); });
+
+  /* belt and braces: also refresh on scroll/resize where those events do fire */
+  var tick=false;
+  function raf(){ if(tick)return; tick=true;
+    requestAnimationFrame(function(){ pick(); tick=false; }); }
+  window.addEventListener('scroll',raf,{passive:true});
+  document.addEventListener('scroll',raf,{passive:true,capture:true});
+  window.addEventListener('resize',raf);
+  setInterval(pick,400);
+  pick();
+
+  var open=document.getElementById('axOpenHome');
+  if(open) open.onclick=function(){var b=document.getElementById('axBtn'); if(b) b.click();};
+})();
+</script>
+<!-- /scroll spy -->
+<!-- a11y widget -->
+<button aria-controls="axPanel" aria-expanded="false" class="axBtn" id="axBtn">
+<span aria-hidden="true" class="ax-i">⚙</span>Accessibility
+</button>
+<div aria-label="Accessibility settings" class="axPanel" id="axPanel" role="dialog">
+<h2>Access settings</h2>
+<p class="axNote">Applies to every page and is remembered on this browser. No login, no cookie wall.</p>
+<div class="axRow"><span id="axL-hc">High contrast</span><button aria-labelledby="axL-hc" aria-pressed="false" data-c="hc"></button></div>
+<div class="axRow"><span id="axL-big">Larger text</span><button aria-labelledby="axL-big" aria-pressed="false" data-c="big"></button></div>
+<div class="axRow"><span id="axL-rd">Readable spacing</span><button aria-labelledby="axL-rd" aria-pressed="false" data-c="rd"></button></div>
+<div class="axRow"><span id="axL-fc">Strong focus outlines</span><button aria-labelledby="axL-fc" aria-pressed="false" data-c="fc"></button></div>
+<button class="btn btn--ghost btn--sm axReset" id="axReset">Reset all</button>
+<a class="axLink" href="accessibility.html">Full accessibility commitment →</a>
+</div>
+<div aria-atomic="true" aria-live="polite" class="sr-only" id="a11yLive"></div>
+<script>
+/* ---------- accessibility settings, shared across every page ---------- */
+(function(){
+  "use strict";
+  var KEY='britekA11y', root=document.documentElement;
+  var OPTS=[
+    ['hc','High contrast','Yellow on black. Contrast ratio 19.6 to 1, which exceeds WCAG AAA.'],
+    ['big','Larger text','Text scales to roughly 120 per cent without the layout breaking.'],
+    ['rd','Readable spacing','Wider letter and word spacing in a plain typeface.'],
+    ['fc','Strong focus outlines','A thick orange outline marks whatever has keyboard focus.']
+  ];
+  function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+  function write(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+  function apply(s){ OPTS.forEach(function(o){ root.classList.toggle('ax-'+o[0], !!s[o[0]]); }); }
+
+  var state=read();
+  apply(state);
+
+  /* announcer used by the rest of the page */
+  var live=document.getElementById('a11yLive');
+  window.britekAnnounce=function(msg){
+    if(!live) return;
+    live.textContent='';
+    setTimeout(function(){ live.textContent=msg; },60);
+  };
+
+  var btn=document.getElementById('axBtn'), panel=document.getElementById('axPanel');
+  if(!btn||!panel) return;
+
+  panel.querySelectorAll('.axRow button').forEach(function(t){
+    var c=t.dataset.c;
+    t.setAttribute('aria-pressed', state[c]?'true':'false');
+    t.onclick=function(){
+      state[c]=!state[c];
+      t.setAttribute('aria-pressed', state[c]?'true':'false');
+      apply(state); write(state);
+      var o=OPTS.filter(function(x){return x[0]===c})[0];
+      window.britekAnnounce(o[1]+(state[c]?' on. ':' off. ')+(state[c]?o[2]:''));
+    };
+  });
+
+  var reset=document.getElementById('axReset');
+  if(reset) reset.onclick=function(){
+    state={}; apply(state); write(state);
+    panel.querySelectorAll('.axRow button').forEach(function(t){t.setAttribute('aria-pressed','false')});
+    window.britekAnnounce('All accessibility settings reset.');
+  };
+
+  function open(v){
+    panel.classList.toggle('open', v);
+    btn.setAttribute('aria-expanded', v?'true':'false');
+    if(v) panel.querySelector('button').focus();
+  }
+  btn.onclick=function(){ open(!panel.classList.contains('open')); };
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&panel.classList.contains('open')){ open(false); btn.focus(); }
+  });
+  document.addEventListener('click',function(e){
+    if(panel.classList.contains('open')&&!panel.contains(e.target)&&!btn.contains(e.target)) open(false);
+  });
+})();
+</script>
+<!-- /a11y widget -->
+<script defer="" src="britek-assistant.js"></script>
+</body>
+</html>

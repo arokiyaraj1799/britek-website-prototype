@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bri-Tek Assistant &mdash; standalone widget demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   This page deliberately does NOT load britek-theme.css.
+
+   It is a mock of the CURRENT Bri-Tek WordPress site - older
+   styling, different type, different colours - to prove the
+   point the section on the homepage makes: the assistant is
+   self-contained and inherits nothing from the host page. The
+   only Bri-Tek code here is the single script tag at the end.
+   ============================================================ */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:#fff;color:#333;font-size:16px;line-height:1.6}
+.legacy-note{
+  background:#12295C;color:#fff;padding:14px 20px;font-family:'Instrument Sans',system-ui,sans-serif;
+  font-size:13.5px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+}
+.legacy-note b{font-weight:600}
+.legacy-note a{color:#9DB2D8;margin-left:auto;font-size:13px}
+.oldnav{background:#f4f4f4;border-bottom:3px solid #d8d8d8;padding:16px 24px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.oldlogo{font-family:Arial,sans-serif;font-weight:bold;font-style:italic;font-size:22px;color:#1a3a7a;letter-spacing:-.5px}
+.oldnav a{color:#555;text-decoration:none;font-size:14px;font-family:Arial,sans-serif}
+.oldnav a:hover{text-decoration:underline}
+.oldhero{background:#e8eaed;padding:52px 24px;text-align:center;border-bottom:1px solid #ccc}
+.oldhero h1{font-size:32px;color:#1a3a7a;font-weight:normal;margin-bottom:12px}
+.oldhero p{color:#666;font-size:16px;max-width:600px;margin:0 auto}
+.oldwrap{max-width:960px;margin:0 auto;padding:36px 24px}
+.oldwrap h2{font-size:23px;color:#1a3a7a;font-weight:normal;margin-bottom:14px;border-bottom:1px solid #ddd;padding-bottom:8px}
+.oldgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px;margin-top:22px}
+.oldcard{border:1px solid #ddd;padding:14px;text-align:center}
+.oldcard .im{height:96px;background:#dfe3e8;margin-bottom:11px}
+.oldcard b{font-size:14px;color:#1a3a7a;font-family:Arial,sans-serif;display:block}
+.oldcard span{font-size:12.5px;color:#777;font-family:Arial,sans-serif}
+.oldfoot{background:#333;color:#bbb;padding:28px 24px;font-size:13px;font-family:Arial,sans-serif;margin-top:40px}
+</style>
+</head>
+<body>
+
+<div class="legacy-note">
+  <b>Contingency demo.</b>
+  <span>This page is a mock of the <i>current</i> Bri-Tek website &mdash; old styling, no shared CSS, no shared fonts.
+  The assistant in the bottom-right corner was added with one script tag and nothing else.</span>
+  <a href="index.html">&larr; Back to the prototype</a>
+</div>
+
+<div class="oldnav">
+  <span class="oldlogo">BRI-TEK</span>
+  <a href="#">Home</a><a href="#">About Us</a><a href="#">Products</a>
+  <a href="#">Solar</a><a href="#">Infrared</a><a href="#">Case Studies</a><a href="#">Contact</a>
+</div>
+
+<div class="oldhero">
+  <h1>Welcome to Bri-Tek Technologies</h1>
+  <p>Manufacturers and suppliers of LED lighting, solar, battery storage, EV charging and far-infrared heating. Established in Bolton since 2010.</p>
+</div>
+
+<div class="oldwrap">
+  <h2>Our Products</h2>
+  <p>Please browse our product categories below, or contact a member of our team for further information and pricing.</p>
+  <div class="oldgrid">
+    <div class="oldcard"><div class="im"></div><b>LED Lighting</b><span>Commercial &amp; industrial</span></div>
+    <div class="oldcard"><div class="im"></div><b>Street Lighting</b><span>Citi, Naber, Komet, Lunar</span></div>
+    <div class="oldcard"><div class="im"></div><b>Solar Panels</b><span>Britek Solar</span></div>
+    <div class="oldcard"><div class="im"></div><b>EV Charging</b><span>Workplace &amp; fleet</span></div>
+    <div class="oldcard"><div class="im"></div><b>Battery Storage</b><span>Behind the meter</span></div>
+    <div class="oldcard"><div class="im"></div><b>Infrared Heating</b><span>Infrared Heating Supplies</span></div>
+  </div>
+
+  <h2 style="margin-top:40px">Request Information</h2>
+  <p>For technical specifications, IP ratings, lumen output or ATEX suitability, please telephone 0161 850 0905
+     or email info@britektechnologies.com and a member of our team will respond.</p>
+  <p style="margin-top:12px;color:#888;font-size:14px"><i>&mdash; which is exactly the enquiry the assistant now answers on the page,
+     at 2am, and qualifies before it reaches anyone&rsquo;s inbox.</i></p>
+</div>
+
+<div class="oldfoot">
+  Bri-Tek Technologies Ltd &middot; Unit G10, Hartford House, Weston Street, Bolton, BL3 2AW &middot; 0161 850 0905<br>
+  Company No. 07286943 &middot; VAT GB 994 512 685
+</div>
+
+<!-- ===== The entire integration. Nothing else on this page is Bri-Tek code. ===== -->
+<script src="britek-assistant.js" defer></script>
+
+<script>
+/* Open it automatically so the demo lands without a click. */
+window.addEventListener('load',function(){
+  setTimeout(function(){ if(window.BritekAssistant) window.BritekAssistant.open(); },900);
+});
+</script>
+</body>
+</html>
